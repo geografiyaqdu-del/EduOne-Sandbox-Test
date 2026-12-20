@@ -100,7 +100,7 @@ html[data-theme="dark"] #app .edu-reg-gold .rg-option[aria-pressed="false"]{back
 }
 </style>
 <style id="edu-dob-review-style">
-#app .edu-reg-gold .rg-dob-open{width:100%;text-align:start;cursor:pointer;font-weight:800}
+#app .edu-reg-gold .rg-dob-open{width:100%;text-align:start;cursor:pointer;font-weight:800;outline-offset:3px}
 #rg-dob-value{font-size:clamp(10px,3vw,14px);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
 #app .edu-reg-gold #err[data-dob-notice="true"]{color:var(--rg-ink)}
 #app .rg-dob-dialog{box-sizing:border-box;width:min(calc(100vw - 24px),384px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:14px;border-radius:19px;border:2px solid #bd903c;color:var(--rg-ink);background:var(--rg-surface);box-shadow:0 12px 42px #062f25aa}
@@ -127,48 +127,59 @@ html.cal-locked{overflow:hidden;overscroll-behavior:none}
 html.cal-locked body{position:fixed;inset:var(--cal-top,0) 0 auto;width:100%;overflow:hidden}
 #app .rg-calendar-sheet{--cal-ink:#092a25;--cal-green:#075c40;--cal-panel:#fcfdfd;--cal-muted:#506760;
  position:fixed;inset:auto 0 max(5px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(calc(100% - 10px),476px);
- max-width:none;height:min(530px,calc(100dvh - 14px - env(safe-area-inset-bottom)));max-height:none;
+ max-width:none;height:min(486px,calc(100dvh - 14px - env(safe-area-inset-bottom)));max-height:none;
  padding:0;overflow:hidden;color:var(--cal-ink);border:2px solid transparent;border-radius:clamp(25px,8vw,41px);
  background:linear-gradient(133deg,#fff 0%,#f6f9f8 54%,#fff 100%) padding-box,
  linear-gradient(126deg,#a56807,#ffce57 19%,#fff1a3 32%,#dd9517 49%,#ffe487 68%,#a86a03 100%) border-box;
  box-shadow:0 15px 40px #16291c53}
 #app .rg-calendar-sheet::backdrop{background:rgba(16,24,21,.38)}
-#app .cal-layout{height:100%;display:grid;grid-template-rows:5px auto 36px minmax(0,1fr) 56px 46px;gap:8px;padding:10px clamp(12px,4vw,20px) 14px;box-sizing:border-box}
-#app .cal-handle{width:38px;height:5px;border-radius:20px;background:#cfd8d3;justify-self:center}
+#app .cal-layout{height:100%;display:grid;grid-template-rows:auto 37px minmax(0,1fr) 62px 46px;gap:6px;padding:10px clamp(12px,4vw,20px) 14px;box-sizing:border-box}
 #app .cal-layout h2{font-size:clamp(16px,4.55vw,23px);text-align:center;line-height:1.16;font-weight:850;padding:4px 0 1px}
 #app .cal-nav{display:grid;grid-template-columns:1fr minmax(0,2.6fr) 1fr;align-items:stretch;gap:7px}
 #app .cal-nav > button{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--cal-green);font-weight:850;border-radius:13px;min-width:0}
 #app .cal-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;flex:none}
 #app .cal-nav button:not(#cal-period) svg{width:25px;height:25px}
-#app #cal-period{grid-column:2;grid-row:1;background:#f1f7f3;border:1px solid #e0ebe5;box-shadow:0 2px 4px #0a2f2020;color:var(--cal-ink);font-size:clamp(13px,4vw,19px);padding:0 3px}
+#app #cal-period{grid-column:2;grid-row:1;background:#f1f7f3;border:1px solid #e0ebe5;box-shadow:0 2px 4px #0a2f2020;color:var(--cal-ink);font-size:clamp(15px,4.68vw,22px);padding:0 3px}
 #app #cal-period:disabled svg{display:none}
+#app .rg-calendar-sheet:not([data-step=day]) #cal-period{grid-column:1/-1;width:max-content;max-width:100%;min-width:min(52%,190px);justify-self:center;padding-inline:13px}
+#app #cal-period b{line-height:1.08;white-space:nowrap}
+#app #cal-period svg{width:15px;height:15px}
 #app .cal-nav [data-nav="1"]{grid-column:3;grid-row:1}
 #app .cal-nav [data-nav="-1"]{grid-column:1;grid-row:1}
 #app .cal-nav button:disabled:not(#cal-period){opacity:.3}
 #app .cal-area{min-height:0;overscroll-behavior:contain}
 #app .cal-area-year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(32px,7svh,40px);align-content:start;gap:5px;overflow-y:auto;scrollbar-width:thin;padding:2px}
-#app .cal-area-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;padding:2px;overflow:hidden}
+#app .cal-area-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;align-content:start;padding:2px;overflow:hidden}
 #app .cal-area-day{display:grid;grid-template-rows:20px minmax(0,1fr);gap:5px}
 #app .cal-week,#app .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-#app .cal-grid{grid-template-rows:repeat(6,minmax(0,1fr));min-height:0}
-#app .cal-week span{align-self:center;text-align:center;font-weight:700;font-size:clamp(11px,3.45vw,16px)}
+#app .cal-grid{grid-template-rows:repeat(var(--cal-weeks,6),minmax(0,1fr));min-height:0}
+#app .cal-week span{align-self:center;text-align:center;font-weight:700;font-size:clamp(12px,3.8vw,17px)}
 #app .cal-week span:last-child{color:#a82620}
-#app .cal-tile{height:100%;min-width:0;min-height:0;padding:0 1px;box-sizing:border-box;border-radius:clamp(7px,2.7vw,13px);border:1px solid #e0e8e4;color:var(--cal-ink);background:linear-gradient(155deg,#fff,#f4f8f6);box-shadow:0 1px 2px #173f2d1c;font-weight:800;font-size:clamp(11px,3.45vw,17px)}
-#app .cal-area-month .cal-tile{font-size:clamp(10px,3.35vw,16px);overflow-wrap:anywhere}
+#app .cal-tile{height:100%;min-width:0;min-height:0;padding:0 1px;box-sizing:border-box;border-radius:clamp(7px,2.7vw,13px);border:1px solid #e0e8e4;color:var(--cal-ink);background:linear-gradient(155deg,#fff,#f4f8f6);box-shadow:0 1px 2px #173f2d1c;font-weight:800;font-size:clamp(13px,4.04vw,20px)}
+#app .cal-area-month .cal-tile{font-size:clamp(11.7px,3.92vw,18.7px);overflow-wrap:normal}
 #app .cal-tile[aria-pressed=true]{background:linear-gradient(150deg,#15a866,#004832);border:1.5px solid #e6a71b;color:#fff}
 #app .cal-tile:disabled{opacity:.29;cursor:default;box-shadow:none}
 #app .cal-area p{font-size:14px;text-align:center;margin:18px 0;color:var(--cal-muted)}
-#app .cal-summary{font-size:clamp(12px,3.65vw,17px);line-height:1.25;text-align:center;min-height:0;display:grid;align-content:center;gap:2px}
-#app .cal-summary strong{font-weight:900;font-variant-numeric:tabular-nums}
+#app .cal-summary{font-size:clamp(12px,3.65vw,17px);line-height:1.15;text-align:start;min-height:0;display:grid;align-content:start;gap:3px;padding-inline:2px}
+#app .cal-summary strong{font-size:1.18em;font-weight:900;font-variant-numeric:tabular-nums}
 #app .cal-summary output{display:block;min-height:12px;font-size:clamp(9px,3vw,12px);color:#9a251a}
 #app .cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #app .cal-actions button{border:2px solid transparent;border-radius:28px;background:linear-gradient(140deg,#fff,#eef5f1) padding-box,linear-gradient(130deg,#df9a13,#ffc945,#fff29a,#bf7b09) border-box;box-shadow:0 3px 6px #1f342c28;font-weight:850;color:var(--cal-ink);font-size:clamp(14px,4.15vw,19px);padding:0 3px;min-width:0}
 #app .cal-actions #rg-dob-apply{color:#fff;background:linear-gradient(165deg,#20b56b,#005137 69%,#003721) padding-box,linear-gradient(130deg,#d38a06,#ffce50,#fff19c,#b57719) border-box}
 #app .cal-actions button:disabled{opacity:.55}
 #app .cal-profile-delete{justify-self:start;font-size:11px}
+#app .cal-profile-delete[hidden]{display:none}
+#rg-dob-value[data-filled]{font-size:clamp(11.8px,3.54vw,16.5px)}
+#app .edu-reg-gold #rg-dob-open>.rg-art{width:clamp(22px,7.2vw,30px);height:clamp(22px,7.2vw,30px)}
+#app .edu-reg-gold #rg-dob-open:not(:focus-visible){outline:none}
+#app .edu-reg-gold .rg-identity{align-items:start}
+#app .edu-reg-gold .rg-identity :is(#rg-dob-label,#rg-gen-label){min-height:1.22em;white-space:nowrap}
+#app .edu-reg-gold .rg-genders .rg-option,#app .edu-reg-gold #rg-dob-open{height:clamp(44px,calc(2svh + 31px),49px);min-height:0}
+#app .edu-reg-gold .rg-actions{margin-top:0}
+#app .edu-reg-gold #rf{row-gap:clamp(5px,calc(4svh - 20px),11px)}
 #app .cal-profile-notice{font-size:11px;color:var(--rg-ink)}
 #app .cal-profile-notice:empty{display:none}
-@media(max-height:520px){#app .cal-layout{padding:7px 12px 9px;grid-template-rows:4px auto 30px minmax(0,1fr) 44px 38px;gap:5px}#app .cal-layout h2{padding:0}#app .cal-area-day{grid-template-rows:16px minmax(0,1fr)}}
+@media(max-height:520px){#app .cal-layout{padding:7px 12px 9px;grid-template-rows:auto 32px minmax(0,1fr) 56px 38px;gap:4px}#app .cal-layout h2{padding:0}#app .cal-area-day{grid-template-rows:16px minmax(0,1fr)}}
 </style>
 </head><body>
 <div class="preview-strip"><span>EduOne sinovi · Faqat sun’iy profil</span><label>Holat <select id="demo" aria-label="Sinov holati"><option value="adult">18+</option><option value="minor">12–17 · ruxsat bor</option><option value="blocked">Ruxsat yo‘q</option></select></label></div><main id="app" class="app"></main><script>
@@ -178,6 +189,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const eduV248Place=x=>x;
 const app=document.getElementById('app'),demo=document.getElementById('demo');
 const dates=new Map();
+// This isolated preview has no account navigation. The edit route models
+// Profile > Edit, where a saved date can still be erased by its owner.
+const profileEdit=new URLSearchParams(location.search).get('rejim')==='tahrir';
 const client={async rpc(name,args){
  const key=verified.id;
  const stored=dates.get(key)??null;
@@ -251,8 +265,7 @@ function eduDobField(u){
  <input type="hidden" id="f-age" value="${esc(u.age??'')}">
  <dialog class="rg-dob-dialog rg-calendar-sheet" id="rg-dob-dialog" aria-labelledby="rg-dob-title">
   <div class="cal-layout">
-   <i class="cal-handle" aria-hidden="true"></i>
-   <h2 id="rg-dob-title" tabindex="-1">Tug‘ilgan kuningizni tanlang</h2>
+   <h2 id="rg-dob-title" tabindex="-1">Tug‘ilgan sanangizni kiriting</h2>
    <nav class="cal-nav" aria-label="Kalendar navigatsiyasi">
     <button type="button" data-nav="-1" aria-label="Oldingi oy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <button type="button" id="cal-period"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -266,12 +279,9 @@ function eduDobField(u){
    </div>
    <div class="cal-actions"><button type="button" id="rg-dob-cancel">Bekor qilish</button><button type="button" id="rg-dob-apply" disabled>Saqlash</button></div>
   </div>
- </dialog>
- <button type="button" class="rg-age-separate cal-profile-delete" id="rg-dob-delete">Sanani o‘chirish</button>
- <output class="cal-profile-notice" id="cal-profile-notice" aria-live="polite"></output>
- <button type="button" class="rg-age-separate" id="rg-age-separate">${esc(eduDobMessage(6))}</button>
- <dialog class="rg-dob-dialog" id="rg-legacy-dialog" aria-labelledby="rg-legacy-title"><div class="rg-dob-wrap"><h2 id="rg-legacy-title">${esc(eduRegGoldLabel(13))}</h2><p>${esc(eduDobMessage(7))}</p><input class="rg-control" id="rg-legacy-age" type="number" min="7" max="90" step="1" inputmode="numeric" aria-label="${esc(eduRegGoldLabel(13))}">
- <div class="rg-grid"><button class="rg-action" id="rg-legacy-cancel" type="button">${t(4)}</button><button class="rg-action" id="rg-legacy-apply" type="button">${esc(eduDobMessage(8))}</button></div></div></dialog></div>`;
+ </dialog></div>
+ ${profileEdit?`<button type="button" class="rg-age-separate cal-profile-delete" id="rg-dob-delete" hidden>${esc(eduDobMessage(3))}</button>
+ <output class="cal-profile-notice" id="cal-profile-notice" aria-live="polite"></output>`:''}`;
 }
 
 function eduDobBind(form,draft){
@@ -287,7 +297,13 @@ function eduDobBind(form,draft){
  const same=(a,b)=>!!a&&!!b&&a.y===b.y&&a.m===b.m&&a.d===b.d;
  const tuple=()=>d===null?null:{y,m,d};
  async function rpc(name,args){try{const result=await client.rpc(name,args);return active()?result:null}catch(_){return active()?{error:true}:null}}
- function display(v){stored=v;q('rg-dob-value').textContent=eduDobDisplay(v)}
+ function display(v){
+  stored=v;
+  const value=q('rg-dob-value');
+  value.textContent=eduDobDisplay(v);
+  value.toggleAttribute('data-filled',!!v);
+  if(remove)remove.hidden=!v;
+ }
  function configure(){
   const t=eduDobToday(),v=tuple(),n=eduDobAge(v,t),valid=n!==null&&n>=12&&((n>=18?'adult':'minor')===cohort);
   date.textContent=v?eduDobDisplay(v):'—';age.textContent=n===null?'—':String(n);
@@ -315,7 +331,7 @@ function eduDobBind(form,draft){
   }else if(dayMode){
    const offset=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,n=eduDobDays(y,m);
    const max=y===t.y&&m===t.m?t.d:n;
-   area.innerHTML='<div class="cal-week">'+week.map(w=>'<span>'+w+'</span>').join('')+'</div><div class="cal-grid">'+Array.from({length:42},(_,i)=>{
+   area.innerHTML='<div class="cal-week">'+week.map(w=>'<span>'+w+'</span>').join('')+'</div><div class="cal-grid" style="--cal-weeks:'+Math.ceil((offset+n)/7)+'">'+Array.from({length:Math.ceil((offset+n)/7)*7},(_,i)=>{
     const day=i+1-offset;
     return day<1||day>n?'<span aria-hidden="true"></span>':button(String(day),day,day===d,busy||day>max);
    }).join('')+'</div>';
@@ -341,10 +357,6 @@ function eduDobBind(form,draft){
  };
  prev.onclick=()=>moveMonth(-1);next.onclick=()=>moveMonth(1);
  period.onclick=()=>{if(busy)return;if(step==='day')step='month';else if(step==='month')step='year';draw(true)};
- const legacy=q('rg-legacy-dialog'),legacyInput=q('rg-legacy-age'),oldAge=q('f-age');
- q('rg-age-separate').onclick=()=>{legacyInput.value=oldAge.value;legacy.showModal()};
- q('rg-legacy-cancel').onclick=()=>legacy.close();
- q('rg-legacy-apply').onclick=()=>{if(!legacyInput.reportValidity()||!legacyInput.value)return;oldAge.value=legacyInput.value;legacy.close()};
  async function load(ticket){
   const gate=await rpc('edu_dob_can_write');
   if(!gate||ticket!==sequence)return null;
@@ -383,16 +395,16 @@ function eduDobBind(form,draft){
     if(!r||r.error||r.data!==expected){msg.textContent='Saqlanmadi. Qayta urinib ko‘ring.';return}
    }
    if(!active())return;
-   display(v);notice.textContent='Sana saqlandi.';box.close();
+   display(v);if(notice)notice.textContent='';box.close();
   }finally{busy=false;if(active())configure()}
  };
- remove.onclick=async()=>{
+ if(remove)remove.onclick=async()=>{
   if(!active()||box.open||remove.disabled||!window.confirm('Tug‘ilgan sanani o‘chirasizmi?'))return;
   ++sequence;remove.disabled=open.disabled=true;
   try{
    const r=await rpc('edu_dob_delete');if(!r)return;
    if(r.error||typeof r.data!=='boolean'){notice.textContent='Sana o‘chirilmadi. Qayta urinib ko‘ring.';return}
-   display(null);notice.textContent=r.data?'Sana o‘chirildi.':'Saqlangan sana yo‘q.';
+   display(null);notice.textContent='';
   }finally{if(active())remove.disabled=open.disabled=false}
  };
 }
