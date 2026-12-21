@@ -4707,6 +4707,33 @@ html[data-theme="dark"] #app .edu-reg-gold .rg-option[aria-pressed="false"]{back
  #app .edu-reg-gold .rg-genders{column-gap:9px}
  #app .edu-reg-gold .rg-actions{column-gap:14px}
 }
+
+/* Profile location dialog only; hidden selects retain the existing profile form values. */
+#app .edu-reg-gold select[hidden]{display:none!important}
+#app .edu-reg-gold .rg-place-open{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:inherit}
+#app .edu-reg-gold .rg-place-open:disabled{cursor:not-allowed}
+html:has(.edu-reg-gold .rg-place-dialog[open]){overflow:hidden}
+.edu-reg-gold .rg-place-dialog{
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;
+ width:min(calc(100% - 24px),420px);max-width:none;max-height:calc(100dvh - 24px);
+ padding:0;border:2px solid transparent;border-radius:22px;
+ background:var(--rg-surface) padding-box,var(--rg-gold) border-box;
+ color:var(--rg-ink);box-shadow:0 14px 60px #071d1980;overflow:hidden
+}
+.edu-reg-gold .rg-place-dialog:not([open]){display:none}
+.edu-reg-gold .rg-place-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.edu-reg-gold .rg-place-dialog::backdrop{background:#081e19a0;backdrop-filter:blur(2px)}
+.edu-reg-gold .rg-place-head{display:grid;grid-template-columns:42px 1fr 40px;align-items:center;gap:9px;padding:12px 13px 10px;border-bottom:1px solid var(--rg-edge)}
+.edu-reg-gold .rg-place-head img{width:40px;height:40px;object-fit:contain}
+.edu-reg-gold .rg-place-head h2{margin:0;font-size:clamp(17px,5vw,22px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.edu-reg-gold .rg-place-close{width:40px;height:40px;border:1px solid var(--rg-edge);background:var(--rg-surface);color:var(--rg-ink);font-size:26px;border-radius:50%;line-height:1;cursor:pointer}
+.edu-reg-gold .rg-place-list{min-height:0;max-height:min(56dvh,460px);overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;display:grid;gap:7px;align-content:start}
+#app .edu-reg-gold .rg-place-list .rg-option{width:100%;min-height:44px;justify-content:flex-start;padding-inline:9px 31px;cursor:pointer}
+#app .edu-reg-gold .rg-place-list .rg-option img{height:28px;width:28px}
+#app .edu-reg-gold .rg-place-list .rg-check{right:9px;top:50%;transform:translateY(-50%);width:17px;height:17px}
+.edu-reg-gold .rg-place-foot{padding:10px 12px 12px;border-top:1px solid var(--rg-edge)}
+#app .edu-reg-gold .rg-place-confirm{width:100%;background:var(--rg-selection) padding-box,var(--rg-gold) border-box;color:#fff;cursor:pointer}
+#app .edu-reg-gold .rg-place-confirm:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -5208,11 +5235,64 @@ function eduRegGoldRefresh(){
  const account=form.querySelector('#f-account');account.setAttribute('title',account.value);
 }
 document.addEventListener('eduone:language',eduRegGoldRefresh);
+
+function eduRegLocationBind(form,region,town){
+ const dialog=form.querySelector('.rg-place-dialog'), title=dialog.querySelector('h2'), icon=dialog.querySelector('.rg-place-emblem'), list=dialog.querySelector('.rg-place-list'), confirm=dialog.querySelector('.rg-place-confirm'), close=dialog.querySelector('.rg-place-close');
+ const words=()=>({uz:['Viloyatni tanlang','Tumanni tanlang','Tasdiqlash','Yopish'],kaa:['Wálayattı tańlań','Rayondı tańlań','Tastıyıqlaw','Jabıw'],kk:['Wálayattı tańlań','Rayondı tańlań','Tastıyıqlaw','Jabıw'],ru:['Выберите регион','Выберите район','Подтвердить','Закрыть'],en:['Select a region','Select a district','Confirm','Close']})[S.lang]||['Viloyatni tanlang','Tumanni tanlang','Tasdiqlash','Yopish'];
+ let active=null,trigger=null,staged='';
+ const sync=()=>{form.querySelector('[data-rg-open="f-tum"]').disabled=town.disabled};
+ const choose=(value)=>{
+  staged=value;
+  for(const row of list.children)row.setAttribute('aria-pressed',String(row.dataset.location===value));
+  confirm.disabled=!value;
+ };
+ const fill=()=>{
+  const isTown=active===town, text=words(), name=isTown?'city':'pin';
+  title.textContent=text[isTown?1:0];close.setAttribute('aria-label',text[3]);
+  confirm.querySelector('span').textContent=text[2];icon.innerHTML=eduRegProfileIcon(name);
+  list.replaceChildren();
+  for(const option of active.options)if(option.value){
+   const row=document.createElement('button'), label=document.createElement('span');
+   row.type='button';row.className='rg-option';row.dataset.location=option.value;
+   row.innerHTML=eduRegProfileIcon(name)+eduRegGoldIcon('check','rg-check');
+   label.textContent=option.textContent;row.insertBefore(label,row.lastElementChild);list.append(row);
+  }
+  choose(staged);
+ };
+ for(const button of form.querySelectorAll('[data-rg-open]'))button.onclick=()=>{
+  const field=button.dataset.rgOpen===region.id?region:town;
+  if(field.disabled||dialog.open)return;
+  active=field;trigger=button;staged=field.value;fill();dialog.showModal();
+  list.scrollTop=0;
+  const marked=list.querySelector('[aria-pressed="true"]');
+  if(marked){list.scrollTop=Math.max(0,marked.offsetTop-list.offsetTop-list.clientHeight/2);marked.focus({preventScroll:true})}
+  else close.focus({preventScroll:true});
+ };
+ list.onclick=event=>{const row=event.target.closest('button[data-location]');if(row&&dialog.open)choose(row.dataset.location)};
+ list.onkeydown=event=>{
+  const row=event.target.closest('button[data-location]');if(!row)return;
+  const next=({ArrowDown:row.nextElementSibling,ArrowUp:row.previousElementSibling,Home:list.firstElementChild,End:list.lastElementChild})[event.key];
+  if(next){event.preventDefault();next.focus()}
+ };
+ confirm.onclick=()=>{
+  if(!active||!dialog.open||active.disabled||!staged||![...active.options].some(option=>option.value===staged))return;
+  if(active.value!==staged){active.value=staged;active.dispatchEvent(new Event('change',{bubbles:true}));sync()}
+  dialog.close();
+ };
+ close.onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;active=null;staged=''});
+ document.addEventListener('eduone:language',()=>{if(dialog.open&&active)fill()},{signal:(()=>{
+  const ctl=new AbortController(),watch=new MutationObserver(()=>{if(!form.isConnected){ctl.abort();watch.disconnect()}});
+  watch.observe(form.closest('#app'),{childList:true,subtree:true});return ctl.signal;
+ })()});
+ sync();
+}
+
 V.reg=()=>{const u=S.draft||(S.draft={phone:'',reg:'',tuman:'',name:'',role:'Abituriyent',gen:'Erkak',age:''});
  const entry=eduRegGoldNameParts(u),copy=i=>`<span data-rg-copy="${i}">${esc(eduRegGoldLabel(i))}</span>`;
  const label=(i,id)=>`<label for="${id}">${copy(i)}</label>`;
  const input=(i,id,value,icon,extra='')=>`<div class="rg-group">${label(i,id)}<div class="rg-control">${eduRegProfileIcon(icon)}<input id="${id}" value="${esc(value)}" ${extra}></div></div>`;
- const select=(i,id,icon,options,selected,empty,disabled=false,region=null)=>`<div class="rg-group">${label(i,id)}<div class="rg-control">${eduRegProfileIcon(icon)}<span aria-hidden="true" class="rg-value" data-rg-current="${id}">${esc(selected?eduV248Place(selected,region):eduRegGoldLabel(empty))}</span>${eduRegGoldIcon('caret','rg-caret')}<select id="${id}" ${disabled?'disabled':''}><option value="" data-rg-copy="${empty}">${esc(eduRegGoldLabel(empty))}</option>${options.map(option=>`<option value="${esc(option)}" ${selected===option?'selected':''}>${esc(eduV248Place(option,region))}</option>`).join('')}</select></div></div>`;
+ const select=(i,id,icon,options,selected,empty,disabled=false,region=null)=>`<div class="rg-group"><label for="${id}-open" id="${id}-caption">${copy(i)}</label><div class="rg-control">${eduRegProfileIcon(icon)}<span id="${id}-copy" class="rg-value" data-rg-current="${id}">${esc(selected?eduV248Place(selected,region):eduRegGoldLabel(empty))}</span>${eduRegGoldIcon('caret','rg-caret')}<button type="button" id="${id}-open" class="rg-place-open" data-rg-open="${id}" aria-haspopup="dialog" aria-controls="rg-place-dialog" aria-labelledby="${id}-caption ${id}-copy" ${disabled?'disabled':''}></button><select hidden id="${id}" ${disabled?'disabled':''}><option value="" data-rg-copy="${empty}">${esc(eduRegGoldLabel(empty))}</option>${options.map(option=>`<option value="${esc(option)}" ${selected===option?'selected':''}>${esc(eduV248Place(option,region))}</option>`).join('')}</select></div></div>`;
  const option=(i,icon,key,val,selected)=>`<button type="button" class="rg-option" data-${key}="${esc(val)}" aria-pressed="${selected===val}">${eduRegProfileIcon(icon)}${copy(i)}${eduRegGoldIcon('check','rg-check')}</button>`;
  return `<div class="scr nonav edu-reg-gold" data-i18n-ignore>
  <header class="rg-heading"><h1>${copy(0)}</h1><p>${copy(1)}</p></header>
@@ -5223,6 +5303,11 @@ V.reg=()=>{const u=S.draft||(S.draft={phone:'',reg:'',tuman:'',name:'',role:'Abi
  <div class="rg-grid rg-identity"><div class="rg-group" role="group" aria-labelledby="rg-gen-label"><div class="rg-label" id="rg-gen-label">${copy(12)}</div><div class="rg-grid rg-genders">${option(14,'male','gen','Erkak',u.gen)}${option(15,'female','gen','Ayol',u.gen)}</div></div><div class="rg-age">${input(13,'f-age',u.age??'','person','inputmode="numeric" maxlength="2" autocomplete="off"')}</div></div>
  <p id="err" role="alert" hidden></p>
  <div class="rg-grid rg-actions"><button id="rg-back" class="rg-action" type="button">${eduRegGoldIcon('back')}${copy(16)}</button><button class="rg-action" type="submit">${eduRegGoldIcon('save')}${copy(17)}</button></div>
+ <dialog class="rg-place-dialog" id="rg-place-dialog" aria-labelledby="rg-place-title">
+ <header class="rg-place-head"><div class="rg-place-emblem" aria-hidden="true"></div><h2 id="rg-place-title"></h2><button type="button" class="rg-place-close" aria-label="Yopish">×</button></header>
+ <div class="rg-place-list"></div>
+ <footer class="rg-place-foot"><button type="button" class="rg-action rg-place-confirm">${eduRegGoldIcon('check')}<span></span></button></footer>
+ </dialog>
  </form></div>`};
 /* V54: the home page can focus on one saved subject or one saved language.
    Switching home context never changes the selected subject/language itself. */
@@ -6230,6 +6315,7 @@ function bind(){
   };
   region.onchange=selectTown;
   town.onchange=eduRegGoldRefresh;
+  eduRegLocationBind(form,region,town);
   for(const key of ['role','gen'])for(const button of form.querySelectorAll(`[data-${key}]`))button.onclick=()=>{
    d[key]=button.dataset[key];
    for(const option of form.querySelectorAll(`[data-${key}]`))option.setAttribute('aria-pressed',String(option===button));
