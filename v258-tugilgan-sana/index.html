@@ -1,0 +1,273 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://wynaysksvovcpplyxtfn.supabase.co; img-src data:; form-action 'none'; base-uri 'none'"><title>EduOne V258 · Alohida sinov</title><style>
+:root{--body:system-ui,sans-serif;--display:system-ui,sans-serif;--ink:#083829;--bad:#9d2f23}
+*{box-sizing:border-box}body{margin:0}input,button,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #107650;outline-offset:2px}h1,h2{font-family:var(--display);margin:0}#app{max-width:480px;margin:auto}.scr{display:flex;flex-direction:column}.preview-strip{min-height:37px;max-width:480px;margin:auto;padding:4px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;color:#07402c;background:#e7f5ef;font-size:12px;font-weight:750}.preview-strip label{display:flex;align-items:center;gap:4px}.preview-strip select{color:#07402c;background:#fff;border:1px solid #80b7a1;border-radius:6px}.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}[hidden]{display:none!important}
+html[data-theme=dark] .preview-strip{background:#123e31;color:#fff}
+</style><style id="edu-reg-gold-style">
+/* Emerald Gold registration profile. Everything in this block is scoped to this view. */
+body:has(.edu-reg-gold){background:#fff!important;margin-block:0!important}
+:root[data-theme="dark"] body:has(.edu-reg-gold){background:#061a13!important}
+#app .scr.edu-reg-gold{--rg-paper:#fff;--rg-ink:#083829;--rg-copy:#3b554d;--rg-accent:#007047;--rg-edge:#aad7c6;--rg-surface:linear-gradient(145deg,#fff 12%,#eff8f4 78%,#e2f1e9);--rg-selection:radial-gradient(ellipse at 22% -30%,#1fd588 0%,transparent 67%),linear-gradient(160deg,#008851,#00492e 65%,#002b20);--rg-gold:linear-gradient(110deg,#9a5500 0%,#ffbf24 15%,#fff4ae 30%,#b96a00 46%,#ffd233 63%,#fff5b7 78%,#a85c00 100%);
+position:relative;isolation:isolate;box-sizing:border-box;min-height:100vh;min-height:100dvh;width:100%;gap:0;margin:0 auto;padding:0;background:var(--rg-paper)!important;color:var(--rg-ink)!important;font-family:var(--body);overflow-x:clip}
+:root[data-theme="dark"] #app .scr.edu-reg-gold{--rg-paper:#061a13;--rg-ink:#f1fff8;--rg-copy:#c2dfd2;--rg-accent:#7be4b3;--rg-edge:#417b63;--rg-surface:linear-gradient(155deg,#163d2e,#102a21 69%,#0b251a)}
+.edu-reg-gold .rg-wave{width:100%;height:clamp(23px,7.5svh,68px);flex:none;display:block;filter:drop-shadow(0 5px 6px rgba(4,48,28,.17))}
+.edu-reg-gold .rg-wave.rg-bottom{transform:rotate(180deg);margin-top:auto}
+.edu-reg-gold .rg-heading{padding:0 14px;display:grid;gap:3px;text-align:center;margin:1px 0 clamp(8px,1.55svh,16px)}
+.edu-reg-gold .rg-heading h1{font-size:clamp(21px,5.7vw,30px);line-height:1.08;letter-spacing:-.035em;color:var(--rg-ink);font-weight:800}
+.edu-reg-gold .rg-heading p{font-size:clamp(11px,2.85vw,14px);line-height:1.25;margin:0;color:var(--rg-copy)}
+#app .edu-reg-gold #rf{margin:0;padding:0 clamp(12px,3.7vw,21px) 7px;display:grid;gap:clamp(7px,calc(4svh - 19px),17px);width:100%;color:var(--rg-ink)}
+#app .edu-reg-gold #rf:has(.rg-legacy){gap:clamp(5px,calc(4svh - 22px),14px)}
+.edu-reg-gold .rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;align-items:start}
+.edu-reg-gold .rg-group{display:grid;gap:4px;min-width:0}
+.edu-reg-gold .rg-group label,.edu-reg-gold .rg-label{font-weight:800;font-size:12px;line-height:1.22;margin:0;overflow-wrap:anywhere}
+.edu-reg-gold .rg-control,.edu-reg-gold .rg-option,.edu-reg-gold .rg-action{border-radius:13px;border:1px solid var(--rg-edge);background:var(--rg-surface);color:var(--rg-ink);box-shadow:inset 0 1px 1px #ffffff22,0 4px 8px #04482b21;min-width:0}
+.edu-reg-gold .rg-control{position:relative;display:flex;align-items:center;min-height:clamp(40px,calc(12svh - 35px),72px);padding:3px 7px;gap:6px}
+.edu-reg-gold .rg-control:focus-within,.edu-reg-gold button:focus-visible{outline:2px solid var(--rg-accent);outline-offset:2px}
+.edu-reg-gold .rg-control input{padding:0;border:0;min-width:0;width:100%;outline:none!important;background:none;color:var(--rg-ink);font-size:16px;font-weight:600}
+.edu-reg-gold .rg-control input::placeholder{font-size:12px;color:var(--rg-copy);opacity:1}
+.edu-reg-gold .rg-control input[readonly]{cursor:default;font-size:clamp(13px,3.8vw,16px)}
+.edu-reg-gold .rg-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.edu-reg-gold .rg-control select:disabled{cursor:not-allowed}
+.edu-reg-gold .rg-value{width:100%;min-width:0;font-size:13px;font-weight:650;line-height:1.17;overflow-wrap:anywhere}
+.edu-reg-gold .rg-control .rg-icon,.edu-reg-gold .rg-option .rg-icon{color:var(--rg-accent);flex:none}
+.edu-reg-gold .rg-icon{width:17px;height:17px;flex:none;display:block;filter:drop-shadow(0 .65px .25px rgba(4,68,24,.24))}
+.edu-reg-gold .rg-control .rg-caret{width:13px;height:13px}
+.edu-reg-gold .rg-option,.edu-reg-gold .rg-action{min-height:clamp(44px,calc(12svh - 32px),76px);padding:3px 6px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(12px,3.45vw,15px);font-weight:800;line-height:1.14;text-wrap:balance;position:relative}
+.edu-reg-gold .rg-option span{overflow-wrap:anywhere}
+.edu-reg-gold .rg-option .rg-check{display:none;position:absolute;top:3px;right:3px;border:1px solid #eeb94c;border-radius:50%;width:13px;height:13px;padding:1px;background:radial-gradient(circle at 30% 10%,#fff7c0,#ffe883 60%,#e9a830);color:#004c33}
+.edu-reg-gold .rg-option[aria-pressed="true"]{border:2px solid transparent;background:var(--rg-selection) padding-box,var(--rg-gold) border-box;color:#fff;box-shadow:inset 0 1px 3px #dbffd480,0 4px 8px #06492b36;padding-inline:4px 15px}
+.edu-reg-gold .rg-option[aria-pressed="true"] .rg-icon{color:#ffe275}
+.edu-reg-gold .rg-option[aria-pressed="true"] .rg-check{display:block;color:#004c33}
+.edu-reg-gold .rg-identity{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.edu-reg-gold .rg-genders{gap:5px}
+.edu-reg-gold .rg-genders .rg-option{font-size:12px;padding-left:3px;gap:3px}
+.edu-reg-gold .rg-genders .rg-option .rg-icon:not(.rg-check){width:14px;height:14px}
+.edu-reg-gold .rg-age .rg-control{min-height:clamp(44px,calc(12svh - 32px),76px)}
+.edu-reg-gold .rg-actions{margin-top:3px}
+.edu-reg-gold .rg-action{border:2px solid transparent;border-radius:24px;background:var(--rg-surface) padding-box,var(--rg-gold) border-box;box-shadow:inset 0 1px 0 #fff5,0 5px 9px #7a52082e;font-size:15px}
+.edu-reg-gold .rg-action[type=submit]{background:var(--rg-selection) padding-box,var(--rg-gold) border-box;color:#fff}
+.edu-reg-gold .rg-action:disabled{opacity:.55;cursor:wait}
+.edu-reg-gold .rg-legacy,#app .edu-reg-gold #err{font-size:11px;line-height:1.25;overflow-wrap:anywhere;margin:0}
+.edu-reg-gold .rg-legacy{color:var(--rg-copy)}
+#app .edu-reg-gold #err{color:var(--bad)}
+@media(max-height:640px){.edu-reg-gold .rg-wave{height:26px}.edu-reg-gold .rg-heading{margin-bottom:5px}#app .edu-reg-gold #rf{gap:5px}.edu-reg-gold .rg-group{gap:3px}}
+@media(max-width:350px){.edu-reg-gold .rg-grid{column-gap:6px}.edu-reg-gold .rg-control{gap:4px;padding-inline:5px}.edu-reg-gold .rg-genders .rg-option .rg-icon:not(.rg-check){display:none}.edu-reg-gold .rg-value{font-size:12px}}
+/* Photo assets come solely from the approved profile reference. */
+#app .scr.edu-reg-gold{padding-top:clamp(12px,calc(20svh - 102px),68px)}
+#app .edu-reg-gold .rg-heading{gap:6px;margin:0 0 clamp(8px,calc(4svh - 15px),18px);padding-inline:10px}
+#app .edu-reg-gold .rg-heading h1{font-size:clamp(22px,7vw,33px);letter-spacing:-.04em}
+#app .edu-reg-gold .rg-heading p{font-size:clamp(11px,3.5vw,15px)}
+#app .edu-reg-gold #rf{padding:0 clamp(11px,3.7vw,21px) 4px;gap:clamp(6px,calc(4svh - 20px),15px)}
+#app .edu-reg-gold #rf:has(.rg-legacy){gap:clamp(5px,calc(3.9svh - 21px),13px)}
+#app .edu-reg-gold .rg-group{gap:clamp(3px,calc(1.1svh - 2.7px),7px)}
+#app .edu-reg-gold :is(.rg-group label,.rg-label){font-size:clamp(12px,3.7vw,16px)}
+#app .edu-reg-gold .rg-control{min-height:clamp(40px,calc(2svh + 30px),48px);border-radius:12px;padding-inline:7px;gap:6px}
+#app .edu-reg-gold .rg-value{font-size:clamp(11.5px,3.25vw,14px);line-height:1.16;overflow-wrap:break-word}
+#app .edu-reg-gold .rg-option{
+ min-height:clamp(44px,calc(2.7svh + 30px),53px);padding:3px 7px;gap:8px;justify-content:flex-start;
+ border-radius:13px;font-size:clamp(12px,4vw,16px);text-align:start
+}
+#app .edu-reg-gold .rg-option>span{overflow-wrap:break-word;min-width:0}
+#app .edu-reg-gold .rg-option[aria-pressed="false"]{background:linear-gradient(150deg,#fff,#fafdfc 74%,#f3f8f6);color:#101615}
+#app .edu-reg-gold .rg-option[aria-pressed="true"]{padding:3px 11px 3px 6px}
+#app .edu-reg-gold .rg-control>.rg-art{width:clamp(19px,6.25vw,26px);height:clamp(19px,6.25vw,26px)}
+#app .edu-reg-gold .rg-art{display:block;flex:none;object-fit:contain;pointer-events:none}
+#app .edu-reg-gold .rg-option>.rg-art{width:clamp(32px,11vw,49px);height:clamp(31px,10vw,46px)}
+#app .edu-reg-gold .rg-identity{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+#app .edu-reg-gold .rg-genders .rg-option{gap:5px;min-height:clamp(44px,calc(2svh + 31px),49px);font-size:clamp(11px,3.58vw,15px);padding-inline:4px}
+#app .edu-reg-gold .rg-genders .rg-option .rg-art{width:clamp(23px,8vw,35px);height:clamp(28px,9.2vw,40px)}
+#app .edu-reg-gold .rg-age .rg-control{min-height:clamp(44px,calc(2svh + 31px),49px)}
+#app .edu-reg-gold .rg-actions{margin-top:clamp(1px,calc(6svh - 35px),21px)}
+#app .edu-reg-gold .rg-action{min-height:clamp(44px,calc(2.65svh + 28px),55px);font-size:clamp(15px,4.5vw,20px)}
+#app .edu-reg-gold .rg-action .rg-icon{width:clamp(16px,5vw,22px);height:clamp(16px,5vw,22px)}
+#app .edu-reg-gold .rg-footer-art{
+ display:block;width:100%;height:clamp(49px,calc(25svh - 87px),134px);object-fit:fill;flex:none;
+ margin-top:auto;margin-bottom:clamp(5px,calc(4svh - 23px),14px);pointer-events:none
+}
+#app .edu-reg-gold .rg-value{width:auto;flex:1 1 0%}
+html[lang="ru"] #app .edu-reg-gold .rg-footer-art{height:clamp(30px,calc(25svh - 107px),114px)}
+html[data-theme="dark"] #app .edu-reg-gold .rg-option[aria-pressed="false"]{background:var(--rg-surface);color:var(--rg-ink)}
+@media(max-width:350px){
+ #app .edu-reg-gold .rg-control{padding-inline:5px;gap:4px}
+ #app .edu-reg-gold .rg-option{gap:5px;padding-left:4px}
+ #app .edu-reg-gold .rg-option>.rg-art{width:31px;height:32px}
+ #app .edu-reg-gold .rg-genders .rg-option .rg-art{width:22px;height:28px}
+ #app .edu-reg-gold .rg-genders .rg-option{gap:3px}
+}
+@media(max-height:600px){
+ #app .edu-reg-gold .rg-option>.rg-art{height:33px}
+ #app .edu-reg-gold .rg-genders .rg-option>.rg-art{height:30px}
+}
+</style>
+<style id="edu-dob-review-style">
+#app .edu-reg-gold .rg-dob-open{width:100%;text-align:start;cursor:pointer;font-weight:800;outline-offset:3px}
+#rg-dob-value{font-size:clamp(10px,3vw,14px);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
+#app .edu-reg-gold #err[data-dob-notice="true"]{color:var(--rg-ink)}
+#app .rg-dob-dialog{box-sizing:border-box;width:min(calc(100vw - 24px),384px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:14px;border-radius:19px;border:2px solid #bd903c;color:var(--rg-ink);background:var(--rg-surface);box-shadow:0 12px 42px #062f25aa}
+#app .rg-dob-dialog::backdrop{background:#09271fb0}
+#app .rg-dob-dialog h2{font-size:20px;text-align:center}
+#app .rg-dob-wrap{display:grid;gap:12px}
+#app .rg-dob-selects{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:7px;align-items:end}
+#app .rg-dob-selects label{display:grid;gap:4px;font-size:14px;font-weight:800;min-width:0}
+#app .rg-dob-selects select{width:100%;min-height:44px;font-size:16px;padding-inline:4px;border:1px solid var(--rg-edge);border-radius:10px;background:var(--rg-surface);color:var(--rg-ink)}
+#app .rg-dob-dialog :is(select,button):focus-visible{outline:2px solid var(--rg-accent);outline-offset:2px}
+#app .rg-dob-apply{background:linear-gradient(155deg,#137957,#06432e);border-color:#b98b36;color:#fff}
+#app .rg-dob-apply:disabled{opacity:.48;cursor:default}
+#rg-dob-age:empty,#rg-dob-result:empty,#app .rg-dob-dialog [hidden]{display:none!important}
+#app .edu-reg-gold .rg-age-separate{display:block;border:0;background:transparent;color:var(--rg-ink);font:inherit;font-size:11px;text-decoration:underline;text-align:start;margin:-2px 0 0;padding:1px 5px;min-height:20px}
+#app .edu-reg-gold #rg-legacy-age{width:100%;font-size:16px;padding-inline:10px}
+#app .rg-dob-dialog p{margin:0}
+
+</style><style>
+#app .scr.edu-reg-gold{min-height:calc(100dvh - 37px);padding-top:clamp(8px,3.5svh,34px)}#app .edu-reg-gold .rg-footer-art{height:clamp(36px,10svh,95px)}
+#app .rg-state{margin:0;padding:0 4%;color:var(--rg-ink);font-size:13px;text-align:center}
+</style>
+<style>
+html.cal-locked{overflow:hidden;overscroll-behavior:none}
+html.cal-locked body{position:fixed;inset:var(--cal-top,0) 0 auto;width:100%;overflow:hidden}
+#app .rg-calendar-sheet{--cal-ink:#092a25;--cal-green:#075c40;--cal-panel:#fcfdfd;--cal-muted:#506760;
+ position:fixed;inset:auto 0 max(5px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(calc(100% - 10px),476px);
+ max-width:none;height:min(486px,calc(100dvh - 14px - env(safe-area-inset-bottom)));max-height:none;
+ padding:0;overflow:hidden;color:var(--cal-ink);border:2px solid transparent;border-radius:clamp(25px,8vw,41px);
+ background:linear-gradient(133deg,#fff 0%,#f6f9f8 54%,#fff 100%) padding-box,
+ linear-gradient(126deg,#a56807,#ffce57 19%,#fff1a3 32%,#dd9517 49%,#ffe487 68%,#a86a03 100%) border-box;
+ box-shadow:0 15px 40px #16291c53}
+#app .rg-calendar-sheet::backdrop{background:rgba(16,24,21,.38)}
+#app .cal-layout{height:100%;display:grid;grid-template-rows:auto 37px minmax(0,1fr) 62px 46px;gap:6px;padding:10px clamp(12px,4vw,20px) 14px;box-sizing:border-box}
+#app .cal-layout h2{font-size:clamp(16px,4.55vw,23px);text-align:center;line-height:1.16;font-weight:850;padding:4px 0 1px}
+#app .cal-nav{display:grid;grid-template-columns:1fr minmax(0,2.6fr) 1fr;align-items:stretch;gap:7px}
+#app .cal-nav > button{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--cal-green);font-weight:850;border-radius:13px;min-width:0}
+#app .cal-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#app .cal-nav button:not(#cal-period) svg{width:25px;height:25px}
+#app #cal-period{grid-column:2;grid-row:1;background:#f1f7f3;border:1px solid #e0ebe5;box-shadow:0 2px 4px #0a2f2020;color:var(--cal-ink);font-size:clamp(15px,4.68vw,22px);padding:0 3px}
+#app #cal-period:disabled svg{display:none}
+#app .rg-calendar-sheet:not([data-step=day]) #cal-period{grid-column:1/-1;width:max-content;max-width:100%;min-width:min(52%,190px);justify-self:center;padding-inline:13px}
+#app #cal-period b{line-height:1.08;white-space:nowrap}
+#app #cal-period svg{width:15px;height:15px}
+#app .cal-nav [data-nav="1"]{grid-column:3;grid-row:1}
+#app .cal-nav [data-nav="-1"]{grid-column:1;grid-row:1}
+#app .cal-nav button:disabled:not(#cal-period){opacity:.3}
+#app .cal-area{min-height:0;overscroll-behavior:contain}
+#app .cal-area-year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(32px,7svh,40px);align-content:start;gap:5px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+#app .cal-area-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;align-content:start;padding:2px;overflow:hidden}
+#app .cal-area-day{display:grid;grid-template-rows:20px minmax(0,1fr);gap:5px}
+#app .cal-week,#app .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#app .cal-grid{grid-template-rows:repeat(var(--cal-weeks,6),minmax(0,1fr));min-height:0}
+#app .cal-week span{align-self:center;text-align:center;font-weight:700;font-size:clamp(12px,3.8vw,17px)}
+#app .cal-week span:last-child{color:#a82620}
+#app .cal-tile{height:100%;min-width:0;min-height:0;padding:0 1px;box-sizing:border-box;border-radius:clamp(7px,2.7vw,13px);border:1px solid #e0e8e4;color:var(--cal-ink);background:linear-gradient(155deg,#fff,#f4f8f6);box-shadow:0 1px 2px #173f2d1c;font-weight:800;font-size:clamp(13px,4.04vw,20px)}
+#app .cal-area-month .cal-tile{font-size:clamp(11.7px,3.92vw,18.7px);overflow-wrap:normal}
+#app .cal-tile[aria-pressed=true]{background:linear-gradient(150deg,#15a866,#004832);border:1.5px solid #e6a71b;color:#fff}
+#app .cal-tile:disabled{opacity:.29;cursor:default;box-shadow:none}
+#app .cal-area p{font-size:14px;text-align:center;margin:18px 0;color:var(--cal-muted)}
+#app .cal-summary{font-size:clamp(12px,3.65vw,17px);line-height:1.15;text-align:start;min-height:0;display:grid;align-content:start;gap:3px;padding-inline:2px}
+#app .cal-summary strong{font-size:1.18em;font-weight:900;font-variant-numeric:tabular-nums}
+#app .cal-summary output{display:block;min-height:12px;font-size:clamp(9px,3vw,12px);color:#9a251a}
+#app .cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app .cal-actions button{border:2px solid transparent;border-radius:28px;background:linear-gradient(140deg,#fff,#eef5f1) padding-box,linear-gradient(130deg,#df9a13,#ffc945,#fff29a,#bf7b09) border-box;box-shadow:0 3px 6px #1f342c28;font-weight:850;color:var(--cal-ink);font-size:clamp(14px,4.15vw,19px);padding:0 3px;min-width:0}
+#app .cal-actions #rg-dob-apply{color:#fff;background:linear-gradient(165deg,#20b56b,#005137 69%,#003721) padding-box,linear-gradient(130deg,#d38a06,#ffce50,#fff19c,#b57719) border-box}
+#app .cal-actions button:disabled{opacity:.55}
+#app .cal-profile-delete{justify-self:start;font-size:11px}
+#app .cal-profile-delete[hidden]{display:none}
+#rg-dob-value[data-filled]{font-size:clamp(11.8px,3.54vw,16.5px)}
+#app .edu-reg-gold #rg-dob-open>.rg-art{width:clamp(22px,7.2vw,30px);height:clamp(22px,7.2vw,30px)}
+#app .edu-reg-gold #rg-dob-open:not(:focus-visible){outline:none}
+#app .edu-reg-gold .rg-identity{align-items:start}
+#app .edu-reg-gold .rg-identity :is(#rg-dob-label,#rg-gen-label){min-height:1.22em;white-space:nowrap}
+#app .edu-reg-gold .rg-genders .rg-option,#app .edu-reg-gold #rg-dob-open{height:clamp(44px,calc(2svh + 31px),49px);min-height:0}
+#app .edu-reg-gold .rg-actions{margin-top:0}
+#app .edu-reg-gold #rf{row-gap:clamp(5px,calc(4svh - 20px),11px)}
+#app .cal-profile-notice{font-size:11px;color:var(--rg-ink)}
+#app .cal-profile-notice:empty{display:none}
+@media(max-height:520px){#app .cal-layout{padding:7px 12px 9px;grid-template-rows:auto 32px minmax(0,1fr) 56px 38px;gap:4px}#app .cal-layout h2{padding:0}#app .cal-area-day{grid-template-rows:16px minmax(0,1fr)}}
+</style>
+
+<style>
+body{background:#fff;color:#083829;font-family:system-ui,sans-serif;margin:0}
+#app{max-width:440px;margin:0 auto;padding:18px 12px}
+.panel{padding:22px 16px;border:1px solid #d9b156;background:#fff;border-radius:21px;box-shadow:0 8px 30px #06352615}
+h1{font-size:1.45rem;line-height:1.24;margin:0 0 8px}.sub{font-size:.9rem;color:#31594d}
+.stage-tag{font-size:.8rem;font-weight:800;color:#075c40;margin:0 0 9px}
+.stage-action{border-radius:20px;border:1.5px solid #b88722;background:#075c40;color:#fff;min-height:44px;padding:0 15px;font-weight:750}
+.stage-action[disabled]{opacity:.5}
+[hidden]{display:none!important}
+#app .scr.edu-reg-gold{min-height:0;padding-top:0}
+</style><style>#app .rg-dob-dialog p{margin:0}
+#app .rg-dob-dialog [hidden]{display:none!important}
+#app .rg-dob-dialog button:focus-visible{outline:2px solid var(--rg-accent);outline-offset:2px}
+html.cal-locked{overflow:hidden;overscroll-behavior:none}
+html.cal-locked body{position:fixed;inset:var(--cal-top,0) 0 auto;width:100%;overflow:hidden}
+#app .rg-calendar-sheet{--cal-ink:#092a25;--cal-green:#075c40;--cal-panel:#fcfdfd;--cal-muted:#506760;
+ position:fixed;inset:auto 0 max(5px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(calc(100% - 10px),476px);
+ max-width:none;height:min(486px,calc(100dvh - 14px - env(safe-area-inset-bottom)));max-height:none;
+ padding:0;overflow:hidden;color:var(--cal-ink);border:2px solid transparent;border-radius:clamp(25px,8vw,41px);
+ background:linear-gradient(133deg,#fff 0%,#f6f9f8 54%,#fff 100%) padding-box,
+ linear-gradient(126deg,#a56807,#ffce57 19%,#fff1a3 32%,#dd9517 49%,#ffe487 68%,#a86a03 100%) border-box;
+ box-shadow:0 15px 40px #16291c53}
+#app .rg-calendar-sheet::backdrop{background:rgba(16,24,21,.38)}
+#app .cal-layout{height:100%;display:grid;grid-template-rows:auto 37px minmax(0,1fr) 62px 46px;gap:6px;padding:10px clamp(12px,4vw,20px) 14px;box-sizing:border-box}
+#app .cal-layout h2{font-size:clamp(16px,4.55vw,23px);text-align:center;line-height:1.16;font-weight:850;padding:4px 0 1px}
+#app .cal-nav{display:grid;grid-template-columns:1fr minmax(0,2.6fr) 1fr;align-items:stretch;gap:7px}
+#app .cal-nav > button{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--cal-green);font-weight:850;border-radius:13px;min-width:0}
+#app .cal-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#app .cal-nav button:not(#cal-period) svg{width:25px;height:25px}
+#app #cal-period{grid-column:2;grid-row:1;background:#f1f7f3;border:1px solid #e0ebe5;box-shadow:0 2px 4px #0a2f2020;color:var(--cal-ink);font-size:clamp(15px,4.68vw,22px);padding:0 3px}
+#app #cal-period:disabled svg{display:none}
+#app .rg-calendar-sheet:not([data-step=day]) #cal-period{grid-column:1/-1;width:max-content;max-width:100%;min-width:min(52%,190px);justify-self:center;padding-inline:13px}
+#app #cal-period b{line-height:1.08;white-space:nowrap}
+#app #cal-period svg{width:15px;height:15px}
+#app .cal-nav [data-nav="1"]{grid-column:3;grid-row:1}
+#app .cal-nav [data-nav="-1"]{grid-column:1;grid-row:1}
+#app .cal-nav button:disabled:not(#cal-period){opacity:.3}
+#app .cal-area{min-height:0;overscroll-behavior:contain}
+#app .cal-area-year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(32px,7svh,40px);align-content:start;gap:5px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+#app .cal-area-month{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;align-content:start;padding:2px;overflow:hidden}
+#app .cal-area-day{display:grid;grid-template-rows:20px minmax(0,1fr);gap:5px}
+#app .cal-week,#app .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#app .cal-grid{grid-template-rows:repeat(var(--cal-weeks,6),minmax(0,1fr));min-height:0}
+#app .cal-week span{align-self:center;text-align:center;font-weight:700;font-size:clamp(12px,3.8vw,17px)}
+#app .cal-week span:last-child{color:#a82620}
+#app .cal-tile{height:100%;min-width:0;min-height:0;padding:0 1px;box-sizing:border-box;border-radius:clamp(7px,2.7vw,13px);border:1px solid #e0e8e4;color:var(--cal-ink);background:linear-gradient(155deg,#fff,#f4f8f6);box-shadow:0 1px 2px #173f2d1c;font-weight:800;font-size:clamp(13px,4.04vw,20px)}
+#app .cal-area-month .cal-tile{font-size:clamp(11.7px,3.92vw,18.7px);overflow-wrap:normal}
+#app .cal-tile[aria-pressed=true]{background:linear-gradient(150deg,#15a866,#004832);border:1.5px solid #e6a71b;color:#fff}
+#app .cal-tile:disabled{opacity:.29;cursor:default;box-shadow:none}
+#app .cal-area p{font-size:14px;text-align:center;margin:18px 0;color:var(--cal-muted)}
+#app .cal-summary{font-size:clamp(12px,3.65vw,17px);line-height:1.15;text-align:start;min-height:0;display:grid;align-content:start;gap:3px;padding-inline:2px}
+#app .cal-summary strong{font-size:1.18em;font-weight:900;font-variant-numeric:tabular-nums}
+#app .cal-summary output{display:block;min-height:12px;font-size:clamp(9px,3vw,12px);color:#9a251a}
+#app .cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app .cal-actions button{border:2px solid transparent;border-radius:28px;background:linear-gradient(140deg,#fff,#eef5f1) padding-box,linear-gradient(130deg,#df9a13,#ffc945,#fff29a,#bf7b09) border-box;box-shadow:0 3px 6px #1f342c28;font-weight:850;color:var(--cal-ink);font-size:clamp(14px,4.15vw,19px);padding:0 3px;min-width:0}
+#app .cal-actions #rg-dob-apply{color:#fff;background:linear-gradient(165deg,#20b56b,#005137 69%,#003721) padding-box,linear-gradient(130deg,#d38a06,#ffce50,#fff19c,#b57719) border-box}
+#app .cal-actions button:disabled{opacity:.55}
+#rg-dob-value[data-filled]{font-size:clamp(11.8px,3.54vw,16.5px)}
+#app .edu-reg-gold #rg-dob-open>.rg-art{width:clamp(22px,7.2vw,30px);height:clamp(22px,7.2vw,30px)}
+#app .edu-reg-gold #rg-dob-open:not(:focus-visible){outline:none}
+#app .edu-reg-gold .rg-identity{align-items:start}
+#app .edu-reg-gold .rg-identity :is(#rg-dob-label,#rg-gen-label){min-height:1.22em;white-space:nowrap}
+#app .edu-reg-gold .rg-genders .rg-option,#app .edu-reg-gold #rg-dob-open{height:clamp(44px,calc(2svh + 31px),49px);min-height:0}
+#app .edu-reg-gold .rg-actions{margin-top:0}
+#app .edu-reg-gold #rf{row-gap:clamp(5px,calc(4svh - 20px),11px)}
+@media(max-height:520px){#app .cal-layout{padding:7px 12px 9px;grid-template-rows:auto 32px minmax(0,1fr) 56px 38px;gap:4px}#app .cal-layout h2{padding:0}#app .cal-area-day{grid-template-rows:16px minmax(0,1fr)}}</style></head><body><main id="app"><section class="panel"><p class="stage-tag">EDUONE · ALOHIDA SINOV</p><h1>Tug‘ilgan sanani saqlash</h1><p class="sub">Bu sinov sahifasi. Asosiy EduOne hisob ma’lumotlariga o‘zgartirish kiritilmaydi.</p>
+<p id="status" role="status">Sinov uchun Google kirishi hali sozlanmagan. Tug‘ilgan sana kiritmang.</p>
+<button id="login" class="stage-action" type="button" disabled>Google orqali kirish</button>
+<button id="logout" class="stage-action" type="button" hidden>Sinovdan chiqish</button>
+<div id="profile" class="scr edu-reg-gold" hidden></div></section></main><template id="edu-birthday-calendar-design">
+
+ <dialog class="rg-dob-dialog rg-calendar-sheet" id="rg-dob-dialog" aria-labelledby="rg-dob-title">
+  <div class="cal-layout">
+   <h2 id="rg-dob-title" tabindex="-1">Tug‘ilgan sanangizni kiriting</h2>
+   <nav class="cal-nav" aria-label="Kalendar navigatsiyasi">
+    <button type="button" data-nav="-1" aria-label="Oldingi oy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" id="cal-period"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button type="button" data-nav="1" aria-label="Keyingi oy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   </nav>
+   <div id="cal-area"></div>
+   <div class="cal-summary" aria-live="polite">
+    <div>Tanlangan sana: <strong id="cal-date">—</strong></div>
+    <div>Hisoblangan yosh: <strong id="cal-age">—</strong></div>
+    <output id="cal-message"></output>
+   </div>
+   <div class="cal-actions"><button type="button" id="rg-dob-cancel">Bekor qilish</button><button type="button" id="rg-dob-apply" disabled>Saqlash</button></div>
+  </div>
+ </dialog>
+</template>
+<script defer src="app.js"></script></body></html>
