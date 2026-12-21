@@ -4734,6 +4734,34 @@ html:has(.edu-reg-gold .rg-place-dialog[open]){overflow:hidden}
 .edu-reg-gold .rg-place-foot{padding:10px 12px 12px;border-top:1px solid var(--rg-edge)}
 #app .edu-reg-gold .rg-place-confirm{width:100%;background:var(--rg-selection) padding-box,var(--rg-gold) border-box;color:#fff;cursor:pointer}
 #app .edu-reg-gold .rg-place-confirm:disabled{cursor:default}
+
+/* Polished Emerald Gold surfaces, scoped to the two place dialogs. */
+#app .edu-reg-gold .rg-place-dialog{
+ --place-gold:linear-gradient(133deg,#a26019 0%,#edb940 12%,#fff6cd 23%,#e0a427 28%,#9f5915 43%,#ffd45e 55%,#fff3bb 66%,#ffc849 72%,#995313 89%,#edba46);
+ --place-green:radial-gradient(ellipse at 22% -35%,#64ffd893 0%,transparent 60%),linear-gradient(173deg,#08754e 0%,#04583c 39%,#003b2a 42%,#002d21 100%);
+ border:3px solid transparent;border-radius:25px;
+ background:var(--rg-surface) padding-box,var(--place-gold) border-box;
+ box-shadow:0 0 0 1px #9e651a,0 0 0 2px #fff2ac75,0 18px 55px #001b14aa
+}
+#app .edu-reg-gold .rg-place-head{
+ margin:8px 8px 0;padding:6px 9px;min-height:52px;border-radius:16px;
+ border:2px solid transparent;background:var(--place-green) padding-box,var(--place-gold) border-box;
+ box-shadow:inset 0 1px 1px #ffffff55,0 3px 8px #163a2d45
+}
+#app .edu-reg-gold .rg-place-head h2{color:#fff;text-shadow:0 1px 2px #012c21}
+#app .edu-reg-gold .rg-place-close{
+ color:#fff6ce;background:linear-gradient(155deg,#1d906b,#023824);border-color:#e7bb62;box-shadow:inset 0 1px 0 #fff5,0 3px 7px #001d1277
+}
+#app .edu-reg-gold .rg-place-list{padding:12px;scroll-padding-block:12px}
+#app .edu-reg-gold .rg-place-list .rg-option[aria-pressed="true"],
+#app .edu-reg-gold .rg-place-confirm{
+ border:2px solid transparent;background:var(--place-green) padding-box,var(--place-gold) border-box;
+ box-shadow:inset 0 1px 1px #ffffff80,0 3px 10px #001e1a66
+}
+#app .edu-reg-gold .rg-place-list .rg-option[aria-pressed="true"] .rg-check{
+ color:#00432c;border-color:#fff0a7;background:radial-gradient(circle at 28% 20%,#fff9d1,#ffda69 59%,#bb7b18);box-shadow:0 1px 3px #06291f
+}
+#app .edu-reg-gold .rg-place-foot{padding:10px 12px 12px}
 </style>
 </head>
 <body>
@@ -5236,6 +5264,9 @@ function eduRegGoldRefresh(){
 }
 document.addEventListener('eduone:language',eduRegGoldRefresh);
 
+const eduRegPlaceArt={"pin":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4Mj0iMzUlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjdjOCIvPjxzdG9wIG9mZnNldD0iLjI3IiBzdG9wLWNvbG9yPSIjZmZkYzY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTMiIHN0b3AtY29sb3I9IiNhYzVlMDYiLz48c3RvcCBvZmZzZXQ9Ii43MyIgc3RvcC1jb2xvcj0iI2ZmZGE2NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliNDcwMyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTclIiB4Mj0iOTAlIiB5MT0iOCUiIHkyPSI4NCUiPjxzdG9wIHN0b3AtY29sb3I9IiM5MWZmZDQiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iIzIzY2U5MCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMDQ4NjU2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAzNjIzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA2NzU0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMmQyMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxlbGxpcHNlIGN4PSIzMiIgY3k9IjU3IiByeD0iMTUiIHJ5PSI0IiBmaWxsPSIjMDYyZDIxIiBvcGFjaXR5PSIuMjQiLz48cGF0aCBkPSJNMzQgNThDMjkgNTUgMTIgMzcgMTIgMjNjMC0xMSA5LTE5IDIwLTE5IDEyIDAgMjIgOSAyMiAyMSAwIDEzLTE1IDI5LTIwIDMzWiIgZmlsbD0idXJsKCNjKSIgc3Ryb2tlPSIjMDYzZjJiIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMzAgNTVDMjYgNTMgMTAgMzUgMTAgMjMgMTAgMTIgMTkgNCAzMCA0czIxIDkgMjEgMjBjMCAxMi0xNSAyOS0yMSAzMVoiIGZpbGw9InVybCgjYikiIHN0cm9rZT0idXJsKCNhKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE0IDIyYzEtNyA1LTEyIDExLTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlYWZmZWEiIHN0cm9rZS1vcGFjaXR5PSIuOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjIzIiByPSIxMCIgZmlsbD0idXJsKCNjKSIgc3Ryb2tlPSJ1cmwoI2EpIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyOSIgY3k9IjIyIiByPSI0IiBmaWxsPSIjODNmZmQxIi8+PC9zdmc+","city":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4Mj0iMzUlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjdjOCIvPjxzdG9wIG9mZnNldD0iLjI3IiBzdG9wLWNvbG9yPSIjZmZkYzY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTMiIHN0b3AtY29sb3I9IiNhYzVlMDYiLz48c3RvcCBvZmZzZXQ9Ii43MyIgc3RvcC1jb2xvcj0iI2ZmZGE2NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliNDcwMyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTclIiB4Mj0iOTAlIiB5MT0iOCUiIHkyPSI4NCUiPjxzdG9wIHN0b3AtY29sb3I9IiM5MWZmZDQiLz48c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iIzIzY2U5MCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMDQ4NjU2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAzNjIzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA2NzU0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMmQyMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxlbGxpcHNlIGN4PSIzMyIgY3k9IjU3IiByeD0iMjYiIHJ5PSI0IiBmaWxsPSIjMDYyZDIxIiBvcGFjaXR5PSIuMjMiLz48cGF0aCBkPSJtNyA1MSAxMC01IDQxIDIgMiA1LTEwIDVIOFoiIGZpbGw9InVybCgjYSkiIHN0cm9rZT0iI2E1NjYxNiIvPjxwYXRoIGQ9Ik04IDI5bDExLTQgMTMgMXYyNWwtMTMgNEg4WiIgZmlsbD0idXJsKCNiKSIgc3Ryb2tlPSIjMDA2MDQwIi8+PHBhdGggZD0iTTE5IDI5bDEzLTN2MjVsLTEzIDRaIiBmaWxsPSJ1cmwoI2MpIi8+PHBhdGggZD0iTTIyIDEybDEzLTYgMTQgNHY0MGwtMTQgNUgyMloiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzAwNTIzOSIvPjxwYXRoIGQ9Ik0zNSAxNWwxNC01djQwbC0xNCA1WiIgZmlsbD0idXJsKCNjKSIvPjxwYXRoIGQ9Ik00MCAzMGw4LTQgMTAgMnYyMmwtMTAgNWgtOFoiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzAwNTIzOSIvPjxwYXRoIGQ9Ik00OCAzM2wxMC01djIybC0xMCA1WiIgZmlsbD0idXJsKCNjKSIvPjxwYXRoIGQ9Im0yMiAxMiAxMy02IDE0IDQtMTQgNVogTTggMjlsMTEtNCAzIDEtMyA2WiBNNDAgMzBsOC00IDEwIDItMTAgNVoiIGZpbGw9InVybCgjYSkiLz48cGF0aCBkPSJNMjcgMjBoNG0tNCA3aDRtLTQgN2g0bS00IDdoNG0tMTktNmgzbS0zIDdoM20yOC01aDNtLTMgN2gzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYxYWIiIHN0cm9rZS13aWR0aD0iMi43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"};
+const eduRegPlaceIcon=name=>`<img class="rg-art" src="${eduRegPlaceArt[name]}" alt="" draggable="false">`;
+const eduRegPlaceOrder=new Map([["Qoraqalpog'iston Respublikasi","Qoraqalpog‘iston Respublikasi"],["Toshkent shahri","Toshkent shahri"],["Toshkent viloyati","Toshkent viloyati"],["Andijon","Andijon viloyati"],["Buxoro","Buxoro viloyati"],["Jizzax","Jizzax viloyati"],["Qashqadaryo","Qashqadaryo viloyati"],["Navoiy","Navoiy viloyati"],["Namangan","Namangan viloyati"],["Samarqand","Samarqand viloyati"],["Surxondaryo","Surxondaryo viloyati"],["Sirdaryo","Sirdaryo viloyati"],["Farg'ona","Farg‘ona viloyati"],["Xorazm","Xorazm viloyati"]]);
 function eduRegLocationBind(form,region,town){
  const dialog=form.querySelector('.rg-place-dialog'), title=dialog.querySelector('h2'), icon=dialog.querySelector('.rg-place-emblem'), list=dialog.querySelector('.rg-place-list'), confirm=dialog.querySelector('.rg-place-confirm'), close=dialog.querySelector('.rg-place-close');
  const words=()=>({uz:['Viloyatni tanlang','Tumanni tanlang','Tasdiqlash','Yopish'],kaa:['Wálayattı tańlań','Rayondı tańlań','Tastıyıqlaw','Jabıw'],kk:['Wálayattı tańlań','Rayondı tańlań','Tastıyıqlaw','Jabıw'],ru:['Выберите регион','Выберите район','Подтвердить','Закрыть'],en:['Select a region','Select a district','Confirm','Close']})[S.lang]||['Viloyatni tanlang','Tumanni tanlang','Tasdiqlash','Yopish'];
@@ -5249,13 +5280,18 @@ function eduRegLocationBind(form,region,town){
  const fill=()=>{
   const isTown=active===town, text=words(), name=isTown?'city':'pin';
   title.textContent=text[isTown?1:0];close.setAttribute('aria-label',text[3]);
-  confirm.querySelector('span').textContent=text[2];icon.innerHTML=eduRegProfileIcon(name);
+  confirm.querySelector('span').textContent=text[2];icon.innerHTML=eduRegPlaceIcon(name);
   list.replaceChildren();
-  for(const option of active.options)if(option.value){
+  const options=[...active.options].filter(option=>option.value);
+  if(!isTown){
+   const rank=new Map([...eduRegPlaceOrder.keys()].map((key,i)=>[key,i]));
+   options.sort((a,b)=>(rank.get(a.value)??Infinity)-(rank.get(b.value)??Infinity));
+  }
+  for(const option of options){
    const row=document.createElement('button'), label=document.createElement('span');
    row.type='button';row.className='rg-option';row.dataset.location=option.value;
-   row.innerHTML=eduRegProfileIcon(name)+eduRegGoldIcon('check','rg-check');
-   label.textContent=option.textContent;row.insertBefore(label,row.lastElementChild);list.append(row);
+   row.innerHTML=eduRegPlaceIcon(name)+eduRegGoldIcon('check','rg-check');
+   label.textContent=!isTown&&S.lang==='uz'?(eduRegPlaceOrder.get(option.value)||option.textContent):option.textContent;row.insertBefore(label,row.lastElementChild);list.append(row);
   }
   choose(staged);
  };
@@ -5263,10 +5299,8 @@ function eduRegLocationBind(form,region,town){
   const field=button.dataset.rgOpen===region.id?region:town;
   if(field.disabled||dialog.open)return;
   active=field;trigger=button;staged=field.value;fill();dialog.showModal();
+  close.focus({preventScroll:true});
   list.scrollTop=0;
-  const marked=list.querySelector('[aria-pressed="true"]');
-  if(marked){list.scrollTop=Math.max(0,marked.offsetTop-list.offsetTop-list.clientHeight/2);marked.focus({preventScroll:true})}
-  else close.focus({preventScroll:true});
  };
  list.onclick=event=>{const row=event.target.closest('button[data-location]');if(row&&dialog.open)choose(row.dataset.location)};
  list.onkeydown=event=>{
