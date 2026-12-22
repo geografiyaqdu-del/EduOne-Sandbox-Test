@@ -3,7 +3,7 @@
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <script>
 window.edu267Fixture=(()=>{
- const disk=window.localStorage, prefix='eduone-sandbox-v268-20261222:';
+ const disk=window.localStorage, prefix='eduone-sandbox-v268-random-20261222:';
  for(const prop of ['localStorage','sessionStorage']){
   const area=window[prop], ns=prefix+prop+':';
   const keys=()=>Object.keys(area).filter(k=>k.startsWith(ns));
@@ -4936,6 +4936,26 @@ body:has(#eps-social-sheet[open]){overflow:hidden!important}
 @media(max-width:350px){#app .edu-profile-hero268{gap:7px;padding:9px;min-height:109px;border-radius:19px}#app .edu268-id{gap:3px;padding-left:4px}#app .edu268-id>svg{width:12px;height:12px}#app .edu268-id-btn{width:22px;height:22px}#app .edu268-id-text{font-size:11px}}
 
 </style>
+<style id="edu-v268-profile-banner-polish">
+/* V268 revised reference: title and theme control are inside the one gold banner. */
+#app .scr:has(>.edu-profile-hero268){padding-top:0}
+#app .edu-profile-hero268{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0;border-radius:23px}
+#app .edu-profile-hero268 .edu268-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0;min-height:35px;padding:3px 9px;border:0;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#9a781a,#fff0ab,#e8b327,#fff0ab,#856318) 1;margin:0}
+#app .edu-profile-hero268 .edu268-head h2{font-size:clamp(18px,5.7vw,23px);line-height:1.1;color:#fff!important;font-weight:900;text-shadow:0 2px 2px #00351b;margin:0;text-align:center;overflow-wrap:anywhere}
+#app .edu-profile-hero268 .edu268-theme-toggle{grid-column:3;justify-self:end;border:2px solid transparent;display:flex;align-items:center;justify-content:space-around;gap:2px;width:51px;height:27px;padding:1px;border-radius:999px;background:linear-gradient(170deg,#fff9b6,#ffe34b 36%,#f7b419 88%) padding-box,linear-gradient(145deg,#fff3a8,#e2a21f 38%,#a76606 60%,#fff5b0) border-box;box-shadow:0 2px 0 #986008,0 3px 4px #003c27a0;color:#004c25;cursor:pointer}
+#app .edu-profile-hero268 .edu268-theme-toggle>span{width:21px;height:21px;display:grid;place-items:center;flex:none;border-radius:50%;line-height:1}
+#app .edu-profile-hero268 .edu268-theme-toggle svg{width:17px;height:17px;display:block}
+#app .edu-profile-hero268 .edu268-theme-moon{background:radial-gradient(ellipse at 30% 20%,#25a85d,#006132 84%);color:#fff;box-shadow:0 1px 2px #004420,inset 0 0 0 1px #004c23}
+#app .edu-profile-hero268 .edu268-theme-sun{color:#004c25}
+html[data-theme="dark"] #app .edu-profile-hero268 .edu268-theme-toggle{box-shadow:0 2px 0 #986008,0 0 4px #fdf1a065}
+#app .edu-profile-hero268 .edu268-body{display:grid;grid-template-columns:auto 1px minmax(0,1fr);align-items:center;gap:clamp(8px,3vw,13px);padding:8px clamp(9px,3vw,13px);min-height:102px;position:relative}
+#app .edu-profile-hero268 .edu268-wave{width:40%;height:74%;bottom:-3px;right:-2px}
+#app .edu-profile-hero268 .edu268-id{border:0;background:none;box-shadow:none;border-radius:0;min-height:23px;padding:0 0 0 1px;gap:5px;font-size:clamp(12px,3.6vw,15px)}
+#app .edu-profile-hero268 .edu268-id-btn{width:23px;height:23px;flex:none}
+#app .edu-profile-hero268 .edu268-id-btn svg{width:18px;height:18px}
+@media(max-width:350px){#app .edu-profile-hero268{padding:0;min-height:0;gap:0}#app .edu-profile-hero268 .edu268-head{min-height:34px;padding:3px 7px}#app .edu-profile-hero268 .edu268-body{gap:7px;padding:8px;min-height:99px}#app .edu-profile-hero268 .edu268-id{gap:4px}#app .edu-profile-hero268 .edu268-id-text{font-size:12px}#app .edu-profile-hero268 .edu268-theme-toggle{width:48px;height:25px}#app .edu-profile-hero268 .edu268-theme-toggle>span{width:19px;height:19px}}
+
+</style>
 </head>
 <body>
 <div id="edu-v202-backdrop" aria-hidden="true"></div>
@@ -6490,9 +6510,11 @@ function edu268RoleIcon(role){
  return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+icon+'</svg>';
 }
 const edu268Wave='<svg class="edu268-wave" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="edu268-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b6105"/><stop offset=".3" stop-color="#ffe26b"/><stop offset=".49" stop-color="#fffcc6"/><stop offset=".7" stop-color="#eaa300"/><stop offset="1" stop-color="#ffd34e"/></linearGradient><linearGradient id="edu268-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#004621"/><stop offset=".45" stop-color="#219342"/><stop offset="1" stop-color="#c8c700"/></linearGradient></defs><path d="M0 100C50 54 110 78 150 11L150 100Z" fill="url(#edu268-leaf)" opacity=".75"/><path d="M0 100C55 55 118 86 150 0C131 91 55 72 17 100Z" fill="url(#edu268-gold)"/><path d="M0 100C55 55 118 86 150 0" stroke="#fff5a5" stroke-width="1.6" fill="none"/><path d="M25 100C75 76 125 91 150 40" stroke="#6daa25" stroke-width="2" fill="none"/></svg>';
-function edu268Banner(u){
+function edu268Banner(u,dark){
  const L=edu268L,id=edu268IdLabels(),src=avatarSrc();
- return `<div class="edu-profile-hero268">${edu268Wave}<button type="button" id="avatar-btn" class="avatar-pick" aria-label="${esc(L('Profil rasmini tanlash','Select profile photo','Выбрать фото профиля','Profil súwretin tańlań'))}">${src?`<img class="avatar-photo" src="${esc(src)}" alt="${esc(L('Profil rasmi','Profile photo','Фото профиля','Profil súwreti'))}">`:esc((u.name||'U')[0])}<span class="avatar-camera" aria-hidden="true">${ic('camera',17)}</span></button><input type="file" id="avatar-file" accept="image/*" hidden><div class="edu268-divider" aria-hidden="true"></div><div class="edu268-copy"><h3 class="edu268-name" data-i18n-ignore>${esc(u.name||'')}</h3><span class="edu268-role">${edu268RoleIcon(u.role||'')}${esc(eduProfileLabel(u.role||''))}</span><div class="edu268-id" data-i18n-ignore>${edu268IdPerson}<span class="edu268-id-text" aria-live="polite">${esc(id.display)}</span><button type="button" class="edu268-id-btn" id="edu268-copy-id" title="${esc(id.hint)}" aria-label="${esc(id.hint)}" ${id.enabled?'':'disabled'}>${edu268IdCopyIcon}</button></div></div></div>`;
+ const mode=dark?L('Yorug‘ rejimga o‘tish','Switch to light mode','Светлый режим','Jaqtılıq rejimine ótiw'):L('Tungi rejimga o‘tish','Switch to dark mode','Тёмный режим','Qarańǵı rejimge ótiw');
+ const moon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 14.3a9 9 0 0 1-10.1-10A9.2 9.2 0 1 0 20 14.3Z"/><path d="m17.5 3 .7 2.1 2.2.1-1.7 1.4.6 2.2-1.8-1.3-1.8 1.3.6-2.2-1.7-1.4 2.2-.1z"/></svg>';
+ return `<div class="edu-profile-hero268"><header class="top edu268-head"><span aria-hidden="true"></span><h2>${esc(eduProfileLabel("Profil"))}</h2><button type="button" class="edu268-theme-toggle" data-theme-toggle aria-label="${esc(mode)}" title="${esc(mode)}" aria-pressed="${dark}"><span class="edu268-theme-sun" aria-hidden="true">${ic('sun',18)}</span><span class="edu268-theme-moon" aria-hidden="true">${moon}</span></button></header><div class="edu268-body">${edu268Wave}<button type="button" id="avatar-btn" class="avatar-pick" aria-label="${esc(L('Profil rasmini tanlash','Select profile photo','Выбрать фото профиля','Profil súwretin tańlań'))}">${src?`<img class="avatar-photo" src="${esc(src)}" alt="${esc(L('Profil rasmi','Profile photo','Фото профиля','Profil súwreti'))}">`:esc((u.name||'U')[0])}<span class="avatar-camera" aria-hidden="true">${ic('camera',17)}</span></button><input type="file" id="avatar-file" accept="image/*" hidden><div class="edu268-divider" aria-hidden="true"></div><div class="edu268-copy"><h3 class="edu268-name" data-i18n-ignore>${esc(u.name||'')}</h3><span class="edu268-role">${edu268RoleIcon(u.role||'')}${esc(eduProfileLabel(u.role||''))}</span><div class="edu268-id" data-i18n-ignore><span class="edu268-id-text" aria-live="polite">${esc(id.display)}</span><button type="button" class="edu268-id-btn" id="edu268-copy-id" title="${esc(id.hint)}" aria-label="${esc(id.hint)}" ${id.enabled?'':'disabled'}>${edu268IdCopyIcon}</button></div></div></div></div>`;
 }
 function edu268RefreshId(){
  const label=document.querySelector('.edu268-id-text'),button=document.getElementById('edu268-copy-id');
@@ -6529,8 +6551,8 @@ async function edu268CopyId(){
 document.addEventListener('click',e=>{if(e.target.closest('#edu268-copy-id'))void edu268CopyId()});
 
 V.profil=()=>{const u=S.user||{};const dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
- return `<div class="scr fade"><div class="top"><div style="width:40px"></div><h2>${eduProfileLabel("Profil")}</h2><button type="button" class="ib theme-icon" data-theme-toggle aria-label="${dark?'Yorug‘ rejimga o‘tish':'Tungi rejimga o‘tish'}" title="${dark?'Yorug‘ rejim':'Tungi rejim'}">${ic(dark?'moon':'sun',25)}</button></div>
- ${edu268Banner(u)}
+ return `<div class="scr fade">
+ ${edu268Banner(u,dark)}
  <div class="card" id="edu-act-chart">${eduActChart()}</div>
  <div class="card edu-my-subject">
   <div class="row sp" style="align-items:center;gap:12px">
@@ -8646,8 +8668,12 @@ try { if(!history.state?.eduone)history.replaceState({eduone:true,seq:0},'',loca
    if(name!=='edu_user_id_get_or_create')return {data:[],error:null};
    // Static browser Sandbox fixture only. Production never generates IDs locally.
    if(!account?.id)return err('Sandbox: unauthorized');
-   let map=store.get('public-id-map')||{},next=store.get('public-id-next')||100045782;
-   if(!map[account.id]){map[account.id]=next;store.set('public-id-next',next+1);store.set('public-id-map',map)}
+   let map=store.get('public-id-map')||{},used=new Set(Object.values(map));
+   if(!map[account.id]){
+    let id,n;
+    do{do{n=crypto.getRandomValues(new Uint32Array(1))[0]}while(n>=3600000000);id=100000000+n%900000000}while(used.has(id));
+    map[account.id]=id;store.set('public-id-map',map)
+   }
    return {data:map[account.id],error:null};
   }
  };
