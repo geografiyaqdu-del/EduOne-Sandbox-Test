@@ -4803,6 +4803,23 @@ html:has(.edu-reg-gold .rg-place-dialog[open]){overflow:hidden}
 #edu-act-chart #edu-act-period .eact-period-label{white-space:nowrap}
 #edu-act-chart .edu-act-filters button[data-edu-act-filter="all"] .eact-layers-icon{width:26px;height:26px;flex:0 0 26px;filter:drop-shadow(0 2px 1px #38230066)}
 @media(max-width:345px){#edu-act-chart #edu-act-period{gap:3px;padding:4px}#edu-act-chart #edu-act-period .eact-date-icon{width:17px;height:17px;flex-basis:17px}#edu-act-chart #edu-act-period .eact-down-icon{width:17px;height:17px;flex-basis:17px}#edu-act-chart .edu-act-filters button[data-edu-act-filter="all"] .eact-layers-icon{width:23px;height:23px;flex-basis:23px}}
+
+/* Today only: improve readability without changing data, colors or weekly view. */
+#edu-act-chart .eact-today{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr)}
+#edu-act-chart .eact-today .eact-ring-center{inset:26% 24%;gap:3px}
+#edu-act-chart .eact-today .eact-ring-center span{font-size:clamp(10px,2.85vw,13px);font-weight:850;line-height:1.08}
+#edu-act-chart .eact-today .eact-ring-center strong{font-size:clamp(12.5px,4.15vw,19px);font-weight:950;line-height:1.07;overflow-wrap:normal}
+#edu-act-chart .eact-today .eact-legend{grid-auto-rows:1fr;align-items:stretch}
+#edu-act-chart .eact-today .eact-item{grid-template-columns:15px minmax(0,1fr) auto;gap:3px;padding:4px 3px;min-height:27px}
+#edu-act-chart .eact-today .eact-item i{width:15px;height:15px}
+#edu-act-chart .eact-today .eact-item b{font-size:clamp(10px,2.95vw,14px);font-weight:850;line-height:1.12}
+#edu-act-chart .eact-today .eact-item strong{font-size:clamp(9.5px,2.75vw,12px);font-weight:900;padding:3px;max-width:clamp(44px,15vw,66px);overflow-wrap:normal}
+@media(max-width:345px){
+ #edu-act-chart .eact-today{grid-template-columns:minmax(0,1.10fr) minmax(0,1fr)}
+ #edu-act-chart .eact-today .eact-item{grid-template-columns:13px minmax(0,1fr) auto;gap:2px;padding:3px 2px}
+ #edu-act-chart .eact-today .eact-item i{width:13px;height:13px}
+ #edu-act-chart .eact-today .eact-item strong{padding:3px 2px;max-width:52px}
+}
 </style>
 </head>
 <body>
@@ -6089,10 +6106,10 @@ function eduActDonut(sums,total){
  const arcs=eduActKinds.map((k,i)=>{const fraction=total?sums[k]/total:0;if(!fraction)return '';
   const len=fraction*circumference,start=offset,ang=(start+len/2)/r-Math.PI/2;offset+=len;
   const attr='cx="110" cy="110" r="77" fill="none" stroke-dasharray="'+len+' '+Math.max(0,circumference-len)+'" stroke-dashoffset="'+(-start)+'" transform="rotate(-90 110 110)"';
-  const [,,dark]=eduActTypes[k];const label=p[i]>=5?'<text x="'+(c+r*Math.cos(ang))+'" y="'+(c+r*Math.sin(ang)+4)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="#0005" stroke-width=".6" paint-order="stroke">'+p[i]+'%</text>':'';
+  const [,,dark]=eduActTypes[k];const label=p[i]>=5?'<text x="'+(c+r*Math.cos(ang))+'" y="'+(c+r*Math.sin(ang)+4)+'" text-anchor="middle" font-size="15" font-weight="950" fill="#fff" stroke="#0005" stroke-width=".6" paint-order="stroke">'+p[i]+'%</text>':'';
   return '<g><title>'+esc(names[k]+': '+p[i]+'% · '+eduActFormat(sums[k]))+'</title><circle '+attr+' stroke="'+dark+'" stroke-width="44"/><circle '+attr+' stroke="url(#act-'+k+')" stroke-width="40"/><circle cx="110" cy="110" r="95" fill="none" stroke="#ffffff88" stroke-width="1.5" stroke-dasharray="'+(fraction*2*Math.PI*95)+' '+((1-fraction)*2*Math.PI*95)+'" stroke-dashoffset="'+(-start*95/r)+'" transform="rotate(-90 110 110)"/>'+label+'</g>';
  }).join('');
- return '<div class="eact-ring"><svg viewBox="0 0 220 220" role="img" aria-label="'+esc(eduActKinds.map((k,i)=>names[k]+' '+p[i]+'%').join(', '))+'"><defs>'+defs+'</defs><circle cx="110" cy="110" r="77" stroke="var(--eact-empty)" stroke-width="44" fill="none"/>'+arcs+'<circle cx="110" cy="110" r="54" stroke="#d8c6a2" stroke-width="2" fill="var(--eact-surface)"/></svg><div class="eact-ring-center"><span>'+eduActL('Jami faoliyat','Total activity','Всего','Jámi belsendilik')+'</span><strong>'+esc(eduActFormat(total))+'</strong></div></div>';
+ return '<div class="eact-ring"><svg viewBox="4 4 212 212" role="img" aria-label="'+esc(eduActKinds.map((k,i)=>names[k]+' '+p[i]+'%').join(', '))+'"><defs>'+defs+'</defs><circle cx="110" cy="110" r="77" stroke="var(--eact-empty)" stroke-width="44" fill="none"/>'+arcs+'<circle cx="110" cy="110" r="54" stroke="#d8c6a2" stroke-width="2" fill="var(--eact-surface)"/></svg><div class="eact-ring-center"><span>'+eduActL('Jami faoliyat','Total activity','Всего','Jámi belsendilik')+'</span><strong>'+esc(eduActFormat(total))+'</strong></div></div>';
 }
 function eduActWeek(days,total){
  const max=Math.max(60,...days.map(d=>d.total)),step=max<=300?60:max<=1800?300:max<=3600?600:max<=10800?1800:3600;
