@@ -1656,7 +1656,7 @@ button.ib[data-v244-notifications] svg{width:25px!important;height:25px!importan
 .edu-lang-choice:active{transform:scale(.985)}
 .edu-lang-flag{width:49px;height:39px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:white;box-shadow:0 3px 6px #164a3540;border:1px solid #cde4d8}
 .edu-lang-flag .flag{width:100%!important;height:100%!important;border-radius:8px!important}
-.edu-lang-name{font-size:clamp(15px,4.5vw,19px);font-weight:850;flex:1;letter-spacing:-.4px}
+.edu-lang-name{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:clamp(15px,4.5vw,19px);font-weight:850;flex:1;letter-spacing:-.4px}
 .edu-lang-choice .r{width:29px!important;height:29px!important;border:2px solid #b5c8c1!important;background:white!important;border-radius:50%!important;display:grid!important;place-items:center!important;margin-left:auto;color:transparent!important}
 .edu-lang-choice.on .r{border-color:#027a4a!important;background:linear-gradient(145deg,#0da86b,#005d3a)!important;color:#fff!important;box-shadow:inset 0 1px 2px #ffffff7a,0 3px 6px #065e3d5c}
 .edu-lang-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 22px;text-align:center;font-size:11.5px;color:#3c6b5c;line-height:1.4}.edu-lang-note svg{flex:none;color:#006d43}
@@ -4904,10 +4904,10 @@ html[data-theme="dark"] #edu-crop-modal .crop-card :is(#crop-cancel,.crop-reset,
 #eps-social-sheet .ess-head h2{font-size:clamp(16px,4.5vw,21px);line-height:1.2;margin:0;font-weight:850;color:var(--es-text);overflow-wrap:anywhere}
 #eps-social-sheet .ess-close{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;color:var(--es-text);background:var(--es-row);border:1px solid #d5a43c;border-radius:50%;font-size:25px;line-height:1;padding:0;cursor:pointer}
 #eps-social-sheet .ess-list{display:grid;gap:8px}
-#eps-social-sheet .ess-row{box-sizing:border-box;width:100%;min-height:64px;padding:7px 10px;display:flex;align-items:center;gap:11px;text-decoration:none;border:1px solid var(--es-line);background:var(--es-row);border-radius:15px;color:var(--es-text);font-weight:750;box-shadow:0 2px 4px #002b1712}
+#eps-social-sheet .ess-row{box-sizing:border-box;width:100%;min-height:68px;padding:5px 10px;display:flex;align-items:center;gap:11px;text-decoration:none;border:1px solid var(--es-line);background:var(--es-row);border-radius:15px;color:var(--es-text);font-weight:750;box-shadow:0 2px 4px #002b1712}
 #eps-social-sheet a.ess-row{cursor:pointer}
 #eps-social-sheet a.ess-row:focus-visible,#eps-social-sheet .ess-close:focus-visible{outline:3px solid #e8b435;outline-offset:2px}
-#eps-social-sheet .ess-logo{width:48px;height:48px;flex:0 0 48px;display:block}
+#eps-social-sheet .ess-logo{width:54px;height:56px;flex:0 0 54px;display:block}
 #eps-social-sheet .ess-name{min-width:0;flex:1;font-size:clamp(15px,4vw,19px);overflow-wrap:anywhere}
 #eps-social-sheet .ess-soon{font-size:clamp(11px,3.2vw,14px);line-height:1.2;color:var(--es-muted);font-weight:600;text-align:end;max-width:36%}
 #eps-social-sheet .ess-chevron{width:16px;height:20px;flex:0 0 16px;color:var(--es-text)}
@@ -5378,7 +5378,7 @@ V.tilni=()=>`<div class="scr nonav fade edu-lang-v104">
  <div class="edu-lang-topgold" aria-hidden="true"></div>
  <div class="edu-lang-art" role="img" aria-label="Oltin halqali 3D globus va ta’lim ramzlari"></div>
  <div class="edu-lang-heading"><h1 data-edu-language-heading>Tilni tanlang</h1></div>
- <div class="edu-lang-list">${[['uz',"O‘zbekcha"],['kk','Qaraqalpaqsha'],['ru','Русский'],['en','English']].map(([k,n])=>`<button type="button" class="lang edu-lang-choice ${S.lang===k?'on':''}" data-l="${k==='kk'?'kaa':k}"><span class="edu-lang-flag">${flag(k)}</span><span class="edu-lang-name">${n}</span><span class="r">${S.lang===k?ic('check',19):''}</span></button>`).join('')}</div>
+ <div class="edu-lang-list">${[['uz',"O‘zbekcha"],['kk','Qaraqalpaqsha'],['ru','Русский'],['en','English']].map(([k,n])=>`<button type="button" class="lang edu-lang-choice ${S.lang===k?'on':''}" data-l="${k==='kk'?'kaa':k}"><span class="edu-lang-flag">${flag(k)}</span><span class="edu-lang-name" data-i18n-ignore>${n}</span><span class="r">${S.lang===k?ic('check',19):''}</span></button>`).join('')}</div>
  <button class="btn edu-lang-go" id="lgo">Davom etish ${ic('arrow',24)}</button>
  <div class="edu-lang-wave" aria-hidden="true"></div>
  </div>`;
@@ -5470,7 +5470,7 @@ function eduRegLocationBind(form,region,town){
    const row=document.createElement('button'), label=document.createElement('span');
    row.type='button';row.className='rg-option';row.dataset.location=option.value;
    row.innerHTML=eduRegPlaceIcon(name)+eduRegGoldIcon('check','rg-check');
-   label.textContent=!isTown&&S.lang==='uz'?(eduRegPlaceOrder.get(option.value)||option.textContent):option.textContent;row.insertBefore(label,row.lastElementChild);list.append(row);
+   label.textContent=edu267Apostrophe(!isTown&&S.lang==='uz'?(eduRegPlaceOrder.get(option.value)||option.textContent):option.textContent,S.lang);row.insertBefore(label,row.lastElementChild);list.append(row);
   }
   choose(staged);
  };
@@ -6304,7 +6304,7 @@ function eduPsMarkup(){
  row('premium','crown','EduOne Premium','data-edu-profile-premium data-toast="Premium tez orada"','','gold'),
  row('saved','saved',L('Saqlanganlar','Saved items','Сохранённое','Saqlanǵanlar'),'data-go="edu-profile-saved"'),
  row('notifications','bell',L('Bildirishnomalar','Notifications','Уведомления','Xabarlamalar'),'data-eps-action="notifications"'),
- row('language','flag','Til / Language','data-eps-language="open" aria-haspopup="dialog"',L('O‘zbekcha','English','Русский','Qaraqalpaqsha')),
+ row('language','flag',L('Til','Language','Язык','Til'),'data-eps-language="open" aria-haspopup="dialog"',L('O‘zbekcha','English','Русский','Qaraqalpaqsha')),
  row('edit','edit',L('Ma’lumotlarni tahrirlash','Edit profile','Редактировать профиль','Maǵlıwmatlardı ózgertiw'),'id="edit"')
  ])}
  ${group('help','help',L('Yordam va ma’lumot','Help and information','Помощь и информация','Járdem hám maǵlıwmat'),[
@@ -6380,24 +6380,35 @@ async function eduPsReadSaved(button){
 }
 
 /* V267: official social accounts only. Replace null with the confirmed EduOne HTTPS profile URL. */
-const EDU_SOCIAL_LINKS={telegram:null,instagram:null,facebook:null};
+const EDU_SOCIAL_LINKS={telegram:null,instagram:null,facebook:null,youtube:null};
 function eduPsSocialURL(name){
- const domains={telegram:['t.me','telegram.me'],instagram:['instagram.com','www.instagram.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com','fb.com']};
+ const domains={telegram:['t.me','telegram.me'],instagram:['instagram.com','www.instagram.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com','fb.com'],youtube:['youtube.com','www.youtube.com','m.youtube.com','youtu.be']};
  try{const u=new URL(EDU_SOCIAL_LINKS[name]||'');if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&domains[name]?.includes(u.hostname)&&u.pathname.length>1)return u.href}catch{}
  return null;
 }
 function eduPsSocialLogo(name){
- const colors={telegram:['#80e2ff','#149cdb','#0067a5'],instagram:['#6654d9','#d73989','#ffc36c'],facebook:['#78b3ff','#1877f2','#084ba9']}[name];
- const shapes={telegram:'<path fill="#fff" d="m12 23 29-11c1.4-.6 2.3.5 1.9 2L37 41c-.3 1.4-1.3 1.8-2.4 1l-9-6.6-4.3 4.2-.2-8.3 15.2-13.9-18.8 11.8-6.5-2.2c-2-.7-2.1-2.1 1-3.9z"/>',instagram:'<rect x="12.5" y="12.5" width="31" height="31" rx="9" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="28" cy="28" r="7.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="37" cy="19" r="2.2" fill="#fff"/>',facebook:'<path d="M32.6 46V29.7h5.5l.9-6.6h-6.4v-4c0-2 .5-3.2 3.2-3.2h3.2V10a41 41 0 0 0-4.7-.2c-5.6 0-9.4 3.4-9.4 9.7v3.6h-5.6v6.6h5.6V46z" fill="#fff"/>'}[name];
  const id='ess-brand-'+name;
- return `<svg class="ess-logo" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="${colors[0]}"/><stop offset=".53" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient><linearGradient id="${id}-shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="6" width="48" height="48" rx="14" fill="#001d2e" opacity=".22"/><rect x="3" y="2" width="49" height="49" rx="14" fill="url(#${id})" stroke="${colors[2]}" stroke-width="1.3"/><path d="M6 17Q6 5 18 5h20q10 0 11 10Q28 27 6 17" fill="url(#${id}-shine)" opacity=".62"/><g>${shapes}</g></svg>`;
+ const color={
+  telegram:{light:'#42d7ff',mid:'#009fef',dark:'#0065ac',edge:'#004976'},
+  instagram:{light:'#8a1acd',mid:'#e40082',dark:'#f34c16',edge:'#831750'},
+  facebook:{light:'#499fff',mid:'#0866ff',dark:'#0040b9',edge:'#002775'},
+  youtube:{light:'#ff5450',mid:'#ff0700',dark:'#b30000',edge:'#720000'}
+ }[name];
+ const shape={
+  telegram:'<path fill="url(#'+id+'-white)" d="m14 24 32-12c1.4-.55 2.5.6 2.1 2.3L42 44c-.3 1.5-1.5 1.9-2.7 1l-9.8-7.2-4.7 4.5-.2-9 16.6-15.2-20.4 12.8-7.2-2.5c-2.1-.7-2.3-2.2.4-3.5z"/>',
+  instagram:'<rect x="14" y="13" width="34" height="34" rx="10" fill="none" stroke="url(#'+id+'-white)" stroke-width="4.4"/><circle cx="31" cy="30" r="8.8" fill="none" stroke="url(#'+id+'-white)" stroke-width="4.2"/><circle cx="41.2" cy="19.5" r="2.7" fill="#fff"/>',
+  facebook:'<path fill="url(#'+id+'-white)" d="M35.2 49V32.5h5.7l.9-6.7h-6.6v-4.2c0-2 .6-3.3 3.3-3.3h3.3v-6.2c-1.3-.2-3-.35-4.8-.35-5.8 0-9.6 3.6-9.6 10v4h-5.9v6.7h5.9V49z"/>',
+  youtube:'<rect x="10.5" y="16" width="41" height="29" rx="8.8" fill="#ef0800" stroke="#ff9491" stroke-width=".8"/><path d="m26.5 22.6 14.5 8-14.5 8z" fill="url(#'+id+'-white)"/>'
+ }[name];
+ const face=name==='instagram'?'<radialGradient id="'+id+'-face" cx=".08" cy=".99" r="1.2"><stop stop-color="#ffc932"/><stop offset=".24" stop-color="#ff6b14"/><stop offset=".51" stop-color="#ff124f"/><stop offset=".76" stop-color="#cd00a6"/><stop offset="1" stop-color="#5a20da"/></radialGradient>':'<linearGradient id="'+id+'-face" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+color.light+'"/><stop offset=".43" stop-color="'+color.mid+'"/><stop offset="1" stop-color="'+color.dark+'"/></linearGradient>';
+ return `<svg class="ess-logo" viewBox="0 0 62 64" aria-hidden="true" focusable="false"><defs>${face}<linearGradient id="${id}-base" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${color.mid}"/><stop offset="1" stop-color="${color.edge}"/></linearGradient><linearGradient id="${id}-shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="${id}-white" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#e7eff7"/></linearGradient></defs><ellipse cx="31" cy="58" rx="25" ry="4.3" fill="#051c24" opacity=".14"/><ellipse cx="31" cy="58" rx="20" ry="2.5" fill="#051c24" opacity=".15"/><rect x="3.5" y="6" width="55" height="53" rx="13.5" fill="url(#${id}-base)" stroke="${color.edge}" stroke-width="1"/><rect x="3.5" y="2" width="55" height="53" rx="13.5" fill="url(#${id}-face)" stroke="${color.dark}" stroke-width="1"/><rect x="4.6" y="3.2" width="52.8" height="50.3" rx="12.2" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".8"/><path d="M7 15C7 8 12 5.5 20 5.5h22c6.5 0 12 3.5 13 9Q31 28 7 15" fill="url(#${id}-shine)" opacity=".44"/><path d="M11 8.6a11 11 0 0 1 8-3h22" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(0 1.5)" opacity=".22" style="filter:brightness(.12)">${shape}</g><g>${shape}</g><path d="M15 52.2Q31 55 47 52.2" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".7" stroke-linecap="round"/></svg>`;
 }
 function eduPsOpenSocial(opener){
  if(document.getElementById('eps-social-sheet'))return;
  const L=eduPsL,d=document.createElement('dialog');
  d.id='eps-social-sheet';d.setAttribute('aria-labelledby','eps-social-title');d.setAttribute('data-i18n-ignore','');
  const soon=L('Tez orada','Coming soon','Скоро','Jaqında');
- d.innerHTML=`<div class="ess-inner"><header class="ess-head"><h2 id="eps-social-title">${esc(L('EduOne ijtimoiy tarmoqlarda','EduOne on social media','EduOne в соцсетях','EduOne sociallıq tarmaqlarda'))}</h2><button class="ess-close" type="button" aria-label="${esc(L('Yopish','Close','Закрыть','Jabıw'))}">×</button></header><div class="ess-list">${[['telegram','Telegram'],['instagram','Instagram'],['facebook','Facebook']].map(([id,name])=>{
+ d.innerHTML=`<div class="ess-inner"><header class="ess-head"><h2 id="eps-social-title">${esc(L('EduOne ijtimoiy tarmoqlarda','EduOne on social media','EduOne в соцсетях','EduOne sociallıq tarmaqlarda'))}</h2><button class="ess-close" type="button" aria-label="${esc(L('Yopish','Close','Закрыть','Jabıw'))}">×</button></header><div class="ess-list">${[['telegram','Telegram'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube']].map(([id,name])=>{
  const url=eduPsSocialURL(id),chevron='<svg class="ess-chevron" viewBox="0 0 16 20" aria-hidden="true"><path d="m5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const contents=`${eduPsSocialLogo(id)}<span class="ess-name">${name}</span>${url?'':`<span class="ess-soon">${esc(soon)}</span>`}${chevron}`;
  return url?`<a class="ess-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${contents}</a>`:`<div class="ess-row" aria-disabled="true">${contents}</div>`;
@@ -7109,6 +7120,13 @@ function edu267Apostrophe(text,lang){
     .replace(/([oOgG])[ʻʼ]$/u,'$1‘').replace(/^(tog|bog|yog|sog|dog|cho[gG])[‘’'\x60]$/iu,'$1‘');
  });
 }
+const edu267TypographyUI='#tabsIn,.edu-reg-gold,.edu-profile-settings,.eact,.edu-v93,.edu-v62-review-top,.edu-v67-counts,.edu-v67-days,[data-edu253-retry-caption],.edu-lang-name,.edu-card-name,.edu-choice-label>strong,.edu-home-mode-copy>strong,.hero>h3,.eps-saved,.edu-v69-sheet,.rg-place-dialog';
+const edu267TypographyPrivate='script,style,textarea,code,pre,svg,[contenteditable],[data-i18n-private],.edu-v146-fullname,h3[data-i18n-ignore]:not(.hero>h3),.msgs,[data-edu-content],[data-edu248-field],[data-edu-question-content],[data-edu248-question]';
+function edu267TypographySafe(el){return !!el?.closest?.(edu267TypographyUI)&&!el.closest(edu267TypographyPrivate)}
+function edu267TypographyLocale(el,lang){
+ const explicit=el?.closest?.('[lang]')?.getAttribute('lang');
+ return explicit==='uz'?'uz':lang;
+}
 const eduV244UiSource=new WeakMap();
 const eduV244UiAttrSource=new WeakMap();
 const eduV244KeepRaw='script,style,textarea,code,pre,[contenteditable],[data-i18n-ignore],[data-i18n-private],[data-edu-fixed],[data-edu-content],[data-edu-question-content],[translate="no"],.edu-brand,.brand-logo,.brand-name,.edu-translatable-content,.edu-v74-translate,.edu-card-name,.edu-choice-label>strong,.ad-entry-main>b,.ad-entry-main>small:first-of-type,#f-reg option:not([value=""]),#f-tum option:not([value=""]),select[name=subject_id] option:not([value=""]),select[name=quiz_id] option:not([value=""])';
@@ -7117,7 +7135,13 @@ function eduTranslateRoot(root){
  if(!root)return;
  const shouldSkip=el=>el?.closest?.(eduV244KeepRaw);
  const handleText=node=>{
-  if(shouldSkip(node.parentElement))return;
+  if(shouldSkip(node.parentElement)){
+   if(edu267TypographySafe(node.parentElement)){
+    const value=node.nodeValue, next=edu267Apostrophe(value,edu267TypographyLocale(node.parentElement,lang));
+    if(value!==next)node.nodeValue=next;
+   }
+   return;
+  }
   const stored=eduV244UiSource.get(node), val=node.nodeValue;
   const src=stored&&stored.out===val?stored.src:val;
   const next=edu267Apostrophe(eduTranslateText(src,lang),lang);
@@ -7127,7 +7151,7 @@ function eduTranslateRoot(root){
  };
  if(root.nodeType===Node.TEXT_NODE){handleText(root);return;}
  if(root.nodeType!==Node.ELEMENT_NODE&&root.nodeType!==Node.DOCUMENT_NODE)return;
- if(shouldSkip(root))return;
+ if(shouldSkip(root)&&!edu267TypographySafe(root))return;
  if(root.querySelectorAll){
   // Preserve existing HTML form values where <option> originally used its text as the value.
   for(const option of root.querySelectorAll('option:not([value])'))option.setAttribute('value',option.textContent);
@@ -7139,7 +7163,16 @@ function eduTranslateRoot(root){
  const elements=(root.querySelectorAll?Array.from(root.querySelectorAll(attrSelector)):[]);
  if(root.matches?.(attrSelector))elements.unshift(root);
  for(const el of elements){
-  if(shouldSkip(el))continue;
+  if(shouldSkip(el)){
+   if(edu267TypographySafe(el))for(const attr of ['placeholder','aria-label','title','alt']){
+    const value=el.getAttribute(attr);
+    if(value!==null){
+     const next=edu267Apostrophe(value,edu267TypographyLocale(el,lang));
+     if(value!==next)el.setAttribute(attr,next);
+    }
+   }
+   continue;
+  }
   const slots=eduV244UiAttrSource.get(el)||Object.create(null);
   for(const attr of attrs){
    if(!el.hasAttribute(attr)){delete slots[attr];continue;}
@@ -11500,13 +11533,20 @@ html body .edu-retry-screen:not(.edu-v62-results) > .edu-retry-paper {
  const id='edu-v267-profile-language';
  function openProfileLanguage(button){
   if(cur!=='profil'||document.getElementById(id))return;
-  const L=eduPsL;
   const names={uz:'O‘zbekcha',kk:'Qaraqalpaqsha',ru:'Русский',en:'English'};
   let staged=edu244Internal(S.lang);
+  const L=(uz,en,ru,kk)=>({uz,en,ru,kk})[staged]||uz;
   const dialog=document.createElement('dialog');
   dialog.id=id;dialog.setAttribute('data-i18n-ignore','');dialog.setAttribute('aria-labelledby',id+'-title');
   const check='<svg class="pl-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
-  dialog.innerHTML=`<header class="pl-head"><h2 id="${id}-title">${esc(L('Ilova tilini tanlang','Choose app language','Выберите язык приложения','Qosımsha tilin tańlań'))}</h2><button type="button" class="pl-close" aria-label="${esc(L('Yopish','Close','Закрыть','Jabıw'))}">×</button></header><div class="pl-rows" role="group" aria-labelledby="${id}-title">${['uz','kk','ru','en'].map(k=>`<button type="button" class="pl-option" data-pl-code="${k}" aria-pressed="${k===staged}">${flag(k)}<span class="pl-copy">${names[k]}</span>${check}</button>`).join('')}</div><footer class="pl-foot"><button type="button" class="pl-confirm">${esc(L('Tasdiqlash','Confirm','Подтвердить','Tastıyıqlaw'))}</button></footer>`;
+  dialog.innerHTML=`<header class="pl-head"><h2 id="${id}-title">${esc(L('Ilova tilini tanlang','Select app language','Выберите язык приложения','Qosımsha tilin tańlań'))}</h2><button type="button" class="pl-close" aria-label="${esc(L('Yopish','Close','Закрыть','Jabıw'))}">×</button></header><div class="pl-rows" role="group" aria-labelledby="${id}-title">${['uz','kk','ru','en'].map(k=>`<button type="button" class="pl-option" data-pl-code="${k}" aria-pressed="${k===staged}">${flag(k)}<span class="pl-copy">${names[k]}</span>${check}</button>`).join('')}</div><footer class="pl-foot"><button type="button" class="pl-confirm">${esc(L('Tasdiqlash','Confirm','Подтвердить','Tastıyıqlaw'))}</button></footer>`;
+  const refreshModalCopy=()=>{
+    dialog.lang=edu244Lang(staged);
+    dialog.querySelector('.pl-head h2').textContent=L('Ilova tilini tanlang','Select app language','Выберите язык приложения','Qosımsha tilin tańlań');
+    dialog.querySelector('.pl-confirm').textContent=L('Tasdiqlash','Confirm','Подтвердить','Tastıyıqlaw');
+    dialog.querySelector('.pl-close').setAttribute('aria-label',L('Yopish','Close','Закрыть','Jabıw'));
+  };
+  refreshModalCopy();
   document.body.appendChild(dialog);
   const close=()=>{if(dialog.open)dialog.close();dialog.remove()};
   dialog.addEventListener('close',()=>{dialog.remove();if(button.isConnected)button.focus({preventScroll:true})},{once:true});
@@ -11517,6 +11557,7 @@ html body .edu-retry-screen:not(.edu-v62-results) > .edu-retry-paper {
     if(target?.hasAttribute('data-pl-code')){
       staged=target.dataset.plCode;
       for(const row of dialog.querySelectorAll('[data-pl-code]'))row.setAttribute('aria-pressed',String(row.dataset.plCode===staged));
+      refreshModalCopy();
     }else if(target?.classList.contains('pl-confirm')){
       if(!Object.hasOwn(names,staged)||cur!=='profil')return close();
       close();
