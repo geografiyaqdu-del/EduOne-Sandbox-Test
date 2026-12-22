@@ -5045,7 +5045,7 @@ window.addEventListener('popstate',event=>{if(document.getElementById('edu-v212-
  if(cur!=='home'){back();try{history.pushState({eduone:true,backGuard:true},'',location.href)}catch(_){}}else if(verified){if(confirm('EduOne’dan chiqmoqchimisiz?')){eduExiting=true;history.back()}else try{history.pushState({eduone:true},'',location.href)}catch(_){}}});
 try{if(!history.state?.eduone)history.pushState({eduone:true},'',location.href)}catch(_){}
 const TABS=[['home','home','Bosh sahifa'],['fanlar','book','Mening fanim'],['tillar','globe','Chet tilim'],['ai','bot','AI Ustoz'],['profil','user','Profil']];
-function tabbar(on){const t=$('#tabs');if(!on){t.hidden=true;return}t.hidden=false;$('#tabsIn').setAttribute('data-i18n-ignore','');$('#tabsIn').innerHTML=TABS.map(([k,i,n])=>`<button data-tab="${k}" class="${cur===k?'on':''}">${ic(i)}<span class="edu-v247-tab-copy">${S.lang==='ru'?({'Bosh sahifa':'Главная','Mening fanim':'Мой предмет','Chet tilim':'Мой язык','AI Ustoz':'ИИ-учитель','Profil':'Профиль'}[n]||n):S.lang==='en'?({'Bosh sahifa':'Home','Mening fanim':'My subject','Chet tilim':'My language','AI Ustoz':'AI Tutor','Profil':'Profile'}[n]||n):S.lang==='kk'?({'Bosh sahifa':'Bas bet','Mening fanim':'Meniń pánim','Chet tilim':'Meniń shet tilim','AI Ustoz':'AI Ustaz','Profil':'Profil'}[n]||n):n}</span></button>`).join('')}
+function tabbar(on,inPlace=false){const t=$('#tabs');if(!on){t.hidden=true;return}t.hidden=false;const inner=$('#tabsIn');inner.setAttribute('data-i18n-ignore','');const markup=TABS.map(([k,i,n])=>`<button data-tab="${k}" class="${cur===k?'on':''}">${ic(i)}<span class="edu-v247-tab-copy">${S.lang==='ru'?({'Bosh sahifa':'Главная','Mening fanim':'Мой предмет','Chet tilim':'Мой язык','AI Ustoz':'ИИ-учитель','Profil':'Профиль'}[n]||n):S.lang==='en'?({'Bosh sahifa':'Home','Mening fanim':'My subject','Chet tilim':'My language','AI Ustoz':'AI Tutor','Profil':'Profile'}[n]||n):S.lang==='kk'?({'Bosh sahifa':'Bas bet','Mening fanim':'Meniń pánim','Chet tilim':'Meniń shet tilim','AI Ustoz':'AI Ustaz','Profil':'Profil'}[n]||n):n}</span></button>`).join('');if(inPlace)edu267LanguagePatchChildren(inner,markup);else inner.innerHTML=markup}
 document.addEventListener('click',e=>{if(e.target.closest('[data-google-login]')){e.preventDefault();signInGoogle();return}if(e.target.closest('[data-theme-toggle]')){e.preventDefault();toggleTheme();return}const b=e.target.closest('[data-tab]');if(b){go(b.dataset.tab)}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);if(e.target.closest('[data-back]')){back()}});
 // Profile images: remote storage is preferred; a local preview is retained for offline testing.
 function avatarLocalKey(){return 'edu1_avatar_'+(verified?.id||'guest')}
@@ -7587,6 +7587,39 @@ function eduCloudI18nSchedule(root){
  }
 }
 
+/* V267: a language change is not a route transition. Apply the new localized
+   markup to existing nodes so artwork, scroll, events and the fade container survive. */
+function edu267LanguagePatchNode(live,fresh){
+ if(live.nodeType!==fresh.nodeType||live.nodeName!==fresh.nodeName||live.namespaceURI!==fresh.namespaceURI){
+  live.replaceWith(fresh.cloneNode(true));return;
+ }
+ if(live.nodeType===Node.TEXT_NODE||live.nodeType===Node.COMMENT_NODE){
+  if(live.nodeValue!==fresh.nodeValue){eduV244UiSource.delete(live);live.nodeValue=fresh.nodeValue}
+  return;
+ }
+ if(live.nodeType!==Node.ELEMENT_NODE)return;
+ // Retain attributes set at runtime, unless they change in the localized template.
+ for(const attr of fresh.attributes){
+  if(live.getAttributeNS(attr.namespaceURI,attr.localName)!==attr.value){
+   const slots=eduV244UiAttrSource.get(live);if(slots)delete slots[attr.name];
+   if(attr.namespaceURI)live.setAttributeNS(attr.namespaceURI,attr.name,attr.value);
+   else live.setAttribute(attr.name,attr.value);
+  }
+ }
+ // Image/file-input identity and existing src are maintained if unchanged;
+ // never remove/rebuild the surrounding screen or its artwork just for new text.
+ edu267LanguagePatchList(live,fresh);
+}
+function edu267LanguagePatchList(live,fresh){
+ const old=[...live.childNodes],next=[...fresh.childNodes],common=Math.min(old.length,next.length);
+ for(let i=0;i<common;i++)edu267LanguagePatchNode(old[i],next[i]);
+ for(let i=common;i<old.length;i++)old[i].remove();
+ for(let i=common;i<next.length;i++)live.appendChild(next[i].cloneNode(true));
+}
+function edu267LanguagePatchChildren(parent,markup){
+ const t=document.createElement('template');t.innerHTML=markup;
+ edu267LanguagePatchList(parent,t.content);
+}
 function edu244SetLanguage(code){
  const next=edu244Internal(code);
  if(!['uz','kk','kaa','ru','en'].includes(code))return;
@@ -7598,7 +7631,15 @@ function edu244SetLanguage(code){
  const root=document.getElementById('app');
  // Redraw the active route only (same route, quiz identity, answers and timers).
  // Do not replace an active form or media player to avoid discarding a draft or playback position.
- if(root?.querySelector('form,video,audio,iframe')&&cur!=='tilni'){
+ if(root&&(cur==='tilni'||cur==='profil')){
+  const screen=root.firstElementChild;
+  // A settled screen's existing animation does not restart; if the very first
+  // appearance is still animating, finish it instead of fading on a language tap.
+  for(const anim of screen?.getAnimations?.()||[])if(anim.animationName==='f')anim.cancel();
+  edu267LanguagePatchChildren(root,V[cur]());
+  if(cur==='profil')tabbar(true,true);
+  window.scrollTo(x,y);
+ }else if(root?.querySelector('form,video,audio,iframe')&&cur!=='tilni'){
   applyEduLanguage();tabbar(!document.getElementById('tabs')?.hidden);
  }else{
   const focus=active?.id;
