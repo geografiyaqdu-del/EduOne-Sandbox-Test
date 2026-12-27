@@ -9261,12 +9261,12 @@ function enListCard(r,kind){
  const actions=kind==='drafts'?enBtn('edit-row',enL('Tahrirlash','Edit','Редактировать','Redaktorlaw'),true,id)+enBtn('delete-row',enL('O‘chirish','Delete','Удалить','Óshiriw'),false,id):edit+(r.status==='failed'?'':enBtn(r.status==='paused'?'resume-row':'pause-row',r.status==='paused'?enL('Davom ettirish','Resume','Возобновить','Dawam etiw'):enL('To‘xtatish','Pause','Пауза','Toqtatıw'),false,id))+enBtn('cancel-row',enL('Bekor qilish','Cancel','Отменить','Biykar etiw'),false,id);
  return '<article class="en-v273-row"><img alt="" src="'+enE(enArt[kind])+'"><div><b class="en-v273-title">'+enE(t.title||enRowTitle(r))+'</b><p class="en-v273-excerpt">'+enE(short||'—')+'</p>'+detail(enL('Xabar turi','Message type','Тип сообщения','Xabar túri'),enTypes()[p.type])+detail(enL('Holati','Status','Статус','Halatı'),enStatusText(r.status))+(r.last_error?detail(enL('Xatolik','Error','Ошибка','Qáte'),r.last_error):'')+detail(kind==='drafts'?enL('Yangilandi','Updated','Изменено','Jańalandı'):enL('Sana va soat (Toshkent)','Date and time (Tashkent)','Дата и время (Ташкент)','Sáne hám waqıt (Tashkent)'),date)+(kind==='scheduled'?detail(enL('Takrorlanish','Repeat','Повтор','Qaytalanıw'),enTimes()[schedule.kind])+detail(enL('Kimga','To','Кому','Kimge'),enAudienceSummary({...p,audience:p.audience||{}})):'')+'</div><div class="en-btns">'+actions+'</div></article>';
 }
-let enGeneralLoading=false,enGeneralQuery='',enGeneralTotal=null;
+let enGeneralLoading=false,enGeneralQuery='',enGeneralTotal=null,enGeneralSeq=0;
 document.addEventListener('input',e=>{if(e.target.id!=='en-v273-search'||!adminState.allowed||cur!=='admin'||adminState.tab!=='en-drafts')return;enGeneralQuery=e.target.value;const q=enGeneralQuery.trim().toLocaleLowerCase();for(const row of document.querySelectorAll('.en-v273-row'))row.hidden=!!q&&!row.textContent.toLocaleLowerCase().includes(q);const visible=[...document.querySelectorAll('.en-v273-row')].some(r=>!r.hidden);const none=document.querySelector('#en-v273-no-results');if(none)none.hidden=visible});
 
 function enGeneralList(tab){
  const kind=tab==='en-drafts'?'drafts':'scheduled';
- if(enLoaded!==tab){enLoaded=tab;enRows=[];enCursor=null;enHasMore=false;enStatus='';enGeneralQuery='';enGeneralTotal=null;if(enListSandbox){try{enRows=enListLocalRead().filter(r=>kind==='drafts'?r.status==='draft':['scheduled','paused'].includes(r.status))}catch(e){enStatus=e.message}}else if(enNotificationServerEnabled){enGeneralLoading=true;setTimeout(()=>enGeneralLoad(tab,false),0)}}
+ if(enLoaded!==tab){enLoaded=tab;enRows=[];enCursor=null;enHasMore=false;enStatus='';enGeneralQuery='';enGeneralTotal=null;if(enListSandbox){try{enRows=enListLocalRead().filter(r=>kind==='drafts'?r.status==='draft':['scheduled','paused'].includes(r.status))}catch(e){enStatus=e.message}}else if(enNotificationServerEnabled){enGeneralLoading=true;const generation=enGeneralSeq,owner=verified?.id;setTimeout(()=>{if(generation===enGeneralSeq&&owner===verified?.id&&enLoaded===tab)void enGeneralLoad(tab,false)},0)}}
  const rows=enRows.filter(enListGeneral),available=enListSandbox||enNotificationServerEnabled;
  if(kind==='scheduled')rows.sort((a,b)=>String(a.payload.schedule?.date||'9999').localeCompare(String(b.payload.schedule?.date||'9999'))||String(a.payload.schedule?.time||'99:99').localeCompare(String(b.payload.schedule?.time||'99:99')));
  const q=enGeneralQuery.trim().toLocaleLowerCase(),search=kind==='drafts'?'<section class="en-box"><b>'+enE(enL('Qoralamalar soni','Draft count','Число черновиков','Qaralamalar sanı'))+': '+(available&&!enStatus?(enGeneralTotal??(!enHasMore?rows.length:'—')):'—')+'</b><input class="en-v273-search" id="en-v273-search" type="search" value="'+enE(enGeneralQuery)+'" placeholder="'+enE(enL('Qidirish','Search','Поиск','Izlew'))+'"></section>':'';
@@ -9276,19 +9276,26 @@ function enGeneralList(tab){
  return enShell(eapText(enTitles[tab]),(enListSandbox?enListDemoNotice():enNotice())+enStatusHTML()+search+(rows.length?'<section class="en-box en-v273-list-box">'+rows.map(r=>enListCard(r,kind).replace('<article class="en-v273-row"','<article '+(kind==='drafts'&&!visible.includes(r)?'hidden ':'')+'class="en-v273-row"')).join('')+'<p id="en-v273-no-results" '+(visible.length||kind!=='drafts'?'hidden':'')+'>'+enE(enL('Mos qoralama topilmadi','No matching drafts','Нет подходящих черновиков','Sáykes qaralama tabılmadı'))+'</p></section>':empty)+(enHasMore?enBtn('more',enL('Yana yuklash','Load more','Загрузить ещё','Jáne júklew')):''));
 }
 async function enGeneralLoad(tab,more){
- if(!adminState.allowed||cur!=='admin'||adminState.tab!==tab)return;
- const owner=verified?.id,kind=tab==='en-drafts'?'drafts':'scheduled';enGeneralLoading=true;
+ if(!adminState.allowed||cur!=='admin'||adminState.tab!==tab||!['en-drafts','en-scheduled'].includes(tab))return;
+ const owner=verified?.id,kind=tab==='en-drafts'?'drafts':'scheduled';
+ if(!owner||(more&&(enGeneralLoading||!enCursor)))return;
+ const before=more?enCursor:null,seq=++enGeneralSeq;
+ const current=()=>seq===enGeneralSeq&&verified?.id===owner&&cur==='admin'&&adminState.allowed&&adminState.tab===tab;
+ enGeneralLoading=true;
  try{
   if(enListSandbox){enRows=enListLocalRead().filter(r=>kind==='drafts'?r.status==='draft':['scheduled','paused'].includes(r.status));enHasMore=false}
   else if(enNotificationServerEnabled){
-   const data=await enRpc('edu_notif_list',{p_kind:kind,p_before:more?enCursor:null,p_limit:20});
-   if(cur!=='admin'||adminState.tab!==tab||verified?.id!==owner)return;
-   const rows=(Array.isArray(data)?data:data?.items||[]),general=rows.filter(enListGeneral);
-   enRows=more?enRows.concat(general):general;enGeneralTotal=Number.isSafeInteger(data?.total)?data.total:null;enCursor=data?.next_cursor??null;enHasMore=!!enCursor;
+   const data=await enRpc('edu_notif_list',{p_kind:kind,p_before:before,p_limit:20});
+   if(!current())return;
+   const rows=(Array.isArray(data)?data:data?.items);
+   if(!Array.isArray(rows))throw Error('Invalid list response');
+   const general=rows.filter(enListGeneral);
+   enRows=[...new Map((more?enRows.concat(general):general).map(r=>[r.id,r])).values()];
+   enGeneralTotal=Number.isSafeInteger(data?.total)?data.total:null;
+   enCursor=typeof data?.next_cursor==='string'&&data.next_cursor&&data.next_cursor!==before?data.next_cursor:null;enHasMore=!!enCursor;
   }else throw Error(enServerUnavailable());
-  enStatus='';
- }catch(e){enStatus=e.message}finally{enGeneralLoading=false}
- if(cur==='admin'&&adminState.tab===tab&&verified?.id===owner)render();
+  if(current())enStatus='';
+ }catch(e){if(current())enStatus=e.message}finally{if(current()){enGeneralLoading=false;render()}}
 }
 
 
@@ -9419,7 +9426,7 @@ function en274SentRecords(){return edu276History.owner===verified?.id&&edu276His
 /* V276 scoped authenticated history/statistics cache. Server aggregates only:
    do not send account identities or recipient content to the statistics view. */
 let edu276UiOwner=null;
-function edu276AccountBoundary(){const id=verified?.id||null;if(id===edu276UiOwner)return;edu276UiOwner=id;enOwn();enPreview=null;enRows=[];enCursor=null;enHasMore=false;enLoaded='';enGeneralTotal=null;enStatus='';edu276HistoryReset();edu276Stats.seq++;edu276Stats.owner=id;edu276Stats.key='';edu276Stats.value=null;edu276Stats.pending=false;edu276Stats.error='';annualOwn();try{enCloseTypeDropdown();document.getElementById('edu-en-modal')?.remove();document.getElementById('annual-dialog')?.remove();enPanel='';enAudStage=null;enAudOpen='';enAudVersion++;annualCloseSubjectPopover()}catch(_){} }
+function edu276AccountBoundary(){const id=verified?.id||null;if(id===edu276UiOwner)return;edu276UiOwner=id;enGeneralSeq++;enGeneralLoading=false;enOwn();enPreview=null;enRows=[];enCursor=null;enHasMore=false;enLoaded='';enGeneralTotal=null;enStatus='';edu276HistoryReset();edu276Stats.seq++;edu276Stats.owner=id;edu276Stats.key='';edu276Stats.value=null;edu276Stats.pending=false;edu276Stats.error='';annualOwn();try{enCloseTypeDropdown();document.getElementById('edu-en-modal')?.remove();document.getElementById('annual-dialog')?.remove();enPanel='';enAudStage=null;enAudOpen='';enAudVersion++;annualCloseSubjectPopover()}catch(_){} }
 let edu276History={owner:null,rows:null,cursor:null,pending:false,error:'',key:'',seq:0,timer:null};
 let edu276Stats={owner:null,key:'',value:null,pending:false,error:'',seq:0};
 function edu276HistoryKey(){return JSON.stringify([verified?.id,en274SentType,en274SentQuery])}
@@ -9953,7 +9960,7 @@ case'history-more':await annualHistoryMore();break;
 
 function enCalView(){const opts=enCatalog('subjects');return enShell(enL('Kun taqvimi','Daily calendar','Календарь дня','Kún kalendarı'),enNotice()+enStatusHTML()+'<section class="en-box"><label class="en-label">'+enE(enL('Fan','Subject','Предмет','Pán'))+'<select id="en-calendar-subject"><option value="">—</option>'+opts.map(o=>'<option value="'+enE(o.id)+'" '+(enCalendarSubject===o.id?'selected':'')+'>'+enE(o.title)+'</option>').join('')+'</select></label><label class="en-label">'+enE(enL('Sana','Date','Дата','Sáne'))+'<input id="en-calendar-date" type="date" value="'+enE(enCalendarDate)+'"></label><div>08:00 · Asia/Tashkent</div><label class="en-label">'+enE(enL('Sarlavha','Title','Заголовок','Atama'))+'<input id="en-calendar-title" maxlength="120" value="'+enE(enCalTitle)+'"></label><label class="en-label">'+enE(enL('Xabar matni','Message','Сообщение','Xabar teksti'))+'<textarea id="en-calendar-body" maxlength="2000">'+enE(enCalBody)+'</textarea></label>'+enBtn('calendar-save',enL('Saqlash','Save','Сохранить','Saqlaw'),true)+'</section>')}
 function enFunctionalDetail(tab){enOwn();if(tab==='en-create')return enComposer();if(tab==='en-calendar')return annualView();return enList(tab)}
-function enRouteChange(tab){if(tab==='en-sent'){edu276HistoryReset();en274SentExpanded.clear()}if(tab==='en-stats'){edu276Stats.seq++;edu276Stats.key='';edu276Stats.value=null}enCloseTypeDropdown();if(tab!=='en-calendar')annualExit();if(tab!=='en-create')enCloseModal();if(tab!=='en-drafts'&&tab!=='en-scheduled'&&tab!=='en-sent'&&tab!=='en-stats'){enLoaded='';enStatus=''} }
+function enRouteChange(tab){enGeneralSeq++;enGeneralLoading=false;enLoaded='';if(tab==='en-sent'){edu276HistoryReset();en274SentExpanded.clear()}if(tab==='en-stats'){edu276Stats.seq++;edu276Stats.key='';edu276Stats.value=null}enCloseTypeDropdown();if(tab!=='en-calendar')annualExit();if(tab!=='en-create')enCloseModal();if(tab!=='en-drafts'&&tab!=='en-scheduled'&&tab!=='en-sent'&&tab!=='en-stats'){enLoaded='';enStatus=''} }
 async function enRun(act,node){if(!adminState.allowed||cur!=='admin'||!enIsDetail(adminState.tab))return;if(enBusy&&['draft','preview','queue','calendar-save'].includes(act))return;if(act==='close-modal'){enCloseModal();return}if(act==='apply-modal'){enApplyModal();return}if(act==='clear-filters'){enAudClear();return}if(act==='confirm-panel'){enOpenModal('confirm');return}if(act==='image'){document.getElementById('en-file')?.click();return}if(act==='remove-image'){enEnsure().image=null;enRequestId=null;render();return}if(act==='link'){enOpenModal('link');return}if(act==='refresh'||act==='more'){await enLoadList(adminState.tab,act==='more');return}
 const f=enEnsure(),tab=adminState.tab,owner=verified?.id;enBusy=true;enStatus='';try{
 if(act==='draft'){if(f.id&&f.status&&f.status!=='draft')throw Error(enL('Rejani o‘zgartirish uchun oldindan ko‘rishdan foydalaning','Preview to update schedule','Для изменения расписания используйте предпросмотр','Rejeni ózgertiw ushın aldın ala kóriń'));const r=await enRpc('edu_notif_save_draft',{p_payload:enClone(f),p_id:f.id});if(verified?.id!==owner||f!==enForm)return;f.id=r?.id??f.id;eduAdminComposerBaseline=JSON.stringify(f);enStatus=enListSandbox?enListSaved():enL('Qoralama saqlandi','Draft saved','Черновик сохранён','Qaralama saqlandı')}
