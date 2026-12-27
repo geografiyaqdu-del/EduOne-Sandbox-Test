@@ -8435,6 +8435,7 @@ function edu244SetLanguage(code){
  const next=edu244Internal(code);
  if(!['uz','kk','kaa','ru','en'].includes(code))return;
  const old=S.lang;S.lang=next;store.set('lang',edu244Lang(next));
+ try{edu276PrefLocale(next)}catch(_){}
  if(next===old)return;
  eduCloudI18nEpoch++;
  const x=window.scrollX,y=window.scrollY;
@@ -9262,40 +9263,52 @@ function enListCard(r,kind){
  return '<article class="en-v273-row"><img alt="" src="'+enE(enArt[kind])+'"><div><b class="en-v273-title">'+enE(t.title||enRowTitle(r))+'</b><p class="en-v273-excerpt">'+enE(short||'—')+'</p>'+detail(enL('Xabar turi','Message type','Тип сообщения','Xabar túri'),enTypes()[p.type])+detail(enL('Holati','Status','Статус','Halatı'),enStatusText(r.status))+(r.last_error?detail(enL('Xatolik','Error','Ошибка','Qáte'),r.last_error):'')+detail(kind==='drafts'?enL('Yangilandi','Updated','Изменено','Jańalandı'):enL('Sana va soat (Toshkent)','Date and time (Tashkent)','Дата и время (Ташкент)','Sáne hám waqıt (Tashkent)'),date)+(kind==='scheduled'?detail(enL('Takrorlanish','Repeat','Повтор','Qaytalanıw'),enTimes()[schedule.kind])+detail(enL('Kimga','To','Кому','Kimge'),enAudienceSummary({...p,audience:p.audience||{}})):'')+'</div><div class="en-btns">'+actions+'</div></article>';
 }
 let enGeneralLoading=false,enGeneralQuery='',enGeneralTotal=null,enGeneralSeq=0;
-document.addEventListener('input',e=>{if(e.target.id!=='en-v273-search'||!adminState.allowed||cur!=='admin'||adminState.tab!=='en-drafts')return;enGeneralQuery=e.target.value;const q=enGeneralQuery.trim().toLocaleLowerCase();for(const row of document.querySelectorAll('.en-v273-row'))row.hidden=!!q&&!row.textContent.toLocaleLowerCase().includes(q);const visible=[...document.querySelectorAll('.en-v273-row')].some(r=>!r.hidden);const none=document.querySelector('#en-v273-no-results');if(none)none.hidden=visible});
+let enGeneralSearchTimer=null;
+document.addEventListener('input',e=>{
+ if(e.target.id!=='en-v273-search'||!adminState.allowed||cur!=='admin'||adminState.tab!=='en-drafts')return;
+ enGeneralQuery=e.target.value.slice(0,200);
+ if(enListSandbox){const q=enGeneralQuery.trim().toLocaleLowerCase();for(const row of document.querySelectorAll('.en-v273-row'))row.hidden=!!q&&!row.textContent.toLocaleLowerCase().includes(q);const visible=[...document.querySelectorAll('.en-v273-row')].some(r=>!r.hidden);const none=document.querySelector('#en-v273-no-results');if(none)none.hidden=visible;return}
+ if(!enNotificationServerEnabled)return;
+ // Invalidate old request/page immediately; preserve keyboard and input node.
+ clearTimeout(enGeneralSearchTimer);const generation=++enGeneralSeq,owner=verified?.id;
+ enGeneralLoading=true;enCursor=null;enHasMore=false;enGeneralTotal=null;enRows=[];enStatus='';
+ const count=document.getElementById('en-v276-draft-count');if(count)count.textContent='—';
+ const list=document.querySelector('.en-v273-list-box');if(list)list.hidden=true;
+ enGeneralSearchTimer=setTimeout(()=>{if(generation===enGeneralSeq&&owner===verified?.id&&cur==='admin'&&adminState.tab==='en-drafts')void enGeneralLoad('en-drafts',false)},250);
+});
 
 function enGeneralList(tab){
  const kind=tab==='en-drafts'?'drafts':'scheduled';
  if(enLoaded!==tab){enLoaded=tab;enRows=[];enCursor=null;enHasMore=false;enStatus='';enGeneralQuery='';enGeneralTotal=null;if(enListSandbox){try{enRows=enListLocalRead().filter(r=>kind==='drafts'?r.status==='draft':['scheduled','paused'].includes(r.status))}catch(e){enStatus=e.message}}else if(enNotificationServerEnabled){enGeneralLoading=true;const generation=enGeneralSeq,owner=verified?.id;setTimeout(()=>{if(generation===enGeneralSeq&&owner===verified?.id&&enLoaded===tab)void enGeneralLoad(tab,false)},0)}}
  const rows=enRows.filter(enListGeneral),available=enListSandbox||enNotificationServerEnabled;
  if(kind==='scheduled')rows.sort((a,b)=>String(a.payload.schedule?.date||'9999').localeCompare(String(b.payload.schedule?.date||'9999'))||String(a.payload.schedule?.time||'99:99').localeCompare(String(b.payload.schedule?.time||'99:99')));
- const q=enGeneralQuery.trim().toLocaleLowerCase(),search=kind==='drafts'?'<section class="en-box"><b>'+enE(enL('Qoralamalar soni','Draft count','Число черновиков','Qaralamalar sanı'))+': '+(available&&!enStatus?(enGeneralTotal??(!enHasMore?rows.length:'—')):'—')+'</b><input class="en-v273-search" id="en-v273-search" type="search" value="'+enE(enGeneralQuery)+'" placeholder="'+enE(enL('Qidirish','Search','Поиск','Izlew'))+'"></section>':'';
- const visible=rows.filter(r=>!q||[enRowTitle(r),JSON.stringify(r.payload?.texts)].join(' ').toLocaleLowerCase().includes(q));
+ const q=enGeneralQuery.trim().toLocaleLowerCase(),search=kind==='drafts'?'<section class="en-box"><b>'+enE(enL('Qoralamalar soni','Draft count','Число черновиков','Qaralamalar sanı'))+': '+'<span id="en-v276-draft-count">'+(available&&!enStatus&&!enGeneralLoading?(enListSandbox?rows.length:enGeneralTotal??'—'):'—')+'</span></b><input class="en-v273-search" id="en-v273-search" maxlength="200" type="search" value="'+enE(enGeneralQuery)+'" placeholder="'+enE(enL('Qidirish','Search','Поиск','Izlew'))+'"></section>':'';
+ const visible=enListSandbox?rows.filter(r=>!q||[enRowTitle(r),JSON.stringify(r.payload?.texts)].join(' ').toLocaleLowerCase().includes(q)):rows;
 
- const empty='<section class="en-box en-v273-empty"><img alt="" src="'+enE(enArt[kind])+'"><b>'+enE(enGeneralLoading?enL('Yuklanmoqda…','Loading…','Загрузка…','Júklenbekte…'):!available?enServerUnavailable():enStatus?enL('Ro‘yxat olinmadi','List unavailable','Список недоступен','Dizim qoljetimli emes'):kind==='drafts'?enL('Hozircha qoralamalar mavjud emas','No drafts yet','Пока нет черновиков','Ele qaralama joq'):enL('Hozircha rejalashtirilgan xabarlar mavjud emas','No scheduled messages yet','Пока нет планов','Ele reje joq'))+'</b><p>'+enE(available&&!enStatus?enL('Xabar yaratish bo‘limidan boshlang.','Start from Create message.','Начните с создания сообщения.','Xabar jaratıwdan baslań.'):enL('Haqiqiy yozuvlar soni noma’lum.','The actual count is unknown.','Фактическое число неизвестно.','Haqıyqıy san belgisiz.'))+'</p></section>';
+ const empty='<section class="en-box en-v273-empty"><img alt="" src="'+enE(enArt[kind])+'"><b>'+enE(enGeneralLoading?enL('Yuklanmoqda…','Loading…','Загрузка…','Júklenbekte…'):!available?enServerUnavailable():enStatus?enL('Ro‘yxat olinmadi','List unavailable','Список недоступен','Dizim qoljetimli emes'):kind==='drafts'?(q?enL('Mos qoralama topilmadi','No matching drafts','Нет подходящих черновиков','Sáykes qaralama tabılmadı'):enL('Hozircha qoralamalar mavjud emas','No drafts yet','Пока нет черновиков','Ele qaralama joq')):enL('Hozircha rejalashtirilgan xabarlar mavjud emas','No scheduled messages yet','Пока нет планов','Ele reje joq'))+'</b><p>'+enE(available&&!enStatus?enL('Xabar yaratish bo‘limidan boshlang.','Start from Create message.','Начните с создания сообщения.','Xabar jaratıwdan baslań.'):enL('Haqiqiy yozuvlar soni noma’lum.','The actual count is unknown.','Фактическое число неизвестно.','Haqıyqıy san belgisiz.'))+'</p></section>';
  return enShell(eapText(enTitles[tab]),(enListSandbox?enListDemoNotice():enNotice())+enStatusHTML()+search+(rows.length?'<section class="en-box en-v273-list-box">'+rows.map(r=>enListCard(r,kind).replace('<article class="en-v273-row"','<article '+(kind==='drafts'&&!visible.includes(r)?'hidden ':'')+'class="en-v273-row"')).join('')+'<p id="en-v273-no-results" '+(visible.length||kind!=='drafts'?'hidden':'')+'>'+enE(enL('Mos qoralama topilmadi','No matching drafts','Нет подходящих черновиков','Sáykes qaralama tabılmadı'))+'</p></section>':empty)+(enHasMore?enBtn('more',enL('Yana yuklash','Load more','Загрузить ещё','Jáne júklew')):''));
 }
 async function enGeneralLoad(tab,more){
  if(!adminState.allowed||cur!=='admin'||adminState.tab!==tab||!['en-drafts','en-scheduled'].includes(tab))return;
  const owner=verified?.id,kind=tab==='en-drafts'?'drafts':'scheduled';
  if(!owner||(more&&(enGeneralLoading||!enCursor)))return;
- const before=more?enCursor:null,seq=++enGeneralSeq;
+ const before=more?enCursor:null,seq=++enGeneralSeq,query=kind==='drafts'?enGeneralQuery.trim():'';
  const current=()=>seq===enGeneralSeq&&verified?.id===owner&&cur==='admin'&&adminState.allowed&&adminState.tab===tab;
  enGeneralLoading=true;
  try{
   if(enListSandbox){enRows=enListLocalRead().filter(r=>kind==='drafts'?r.status==='draft':['scheduled','paused'].includes(r.status));enHasMore=false}
   else if(enNotificationServerEnabled){
-   const data=await enRpc('edu_notif_list',{p_kind:kind,p_before:before,p_limit:20});
+   const data=await enRpc('edu_notif_list_search',{p_kind:kind,p_before:before,p_limit:20,p_query:query});
    if(!current())return;
    const rows=(Array.isArray(data)?data:data?.items);
    if(!Array.isArray(rows))throw Error('Invalid list response');
    const general=rows.filter(enListGeneral);
    enRows=[...new Map((more?enRows.concat(general):general).map(r=>[r.id,r])).values()];
-   enGeneralTotal=Number.isSafeInteger(data?.total)?data.total:null;
+   if(!Number.isSafeInteger(data?.total)||data.total<0)throw Error('Invalid list count');enGeneralTotal=data.total;
    enCursor=typeof data?.next_cursor==='string'&&data.next_cursor&&data.next_cursor!==before?data.next_cursor:null;enHasMore=!!enCursor;
   }else throw Error(enServerUnavailable());
   if(current())enStatus='';
- }catch(e){if(current())enStatus=e.message}finally{if(current()){enGeneralLoading=false;render()}}
+ }catch(e){if(current())enStatus=e.message}finally{if(current()){enGeneralLoading=false;const input=document.getElementById('en-v273-search'),focused=input&&document.activeElement===input,from=focused?input.selectionStart:null,to=focused?input.selectionEnd:null;render();if(focused){const next=document.getElementById('en-v273-search');if(next){next.focus({preventScroll:true});if(from!==null)next.setSelectionRange(from,to)}}}}
 }
 
 
@@ -9425,8 +9438,84 @@ function en274IsoDay(offset=0){
 function en274SentRecords(){return edu276History.owner===verified?.id&&edu276History.key===edu276HistoryKey()?edu276History.rows:null}
 /* V276 scoped authenticated history/statistics cache. Server aggregates only:
    do not send account identities or recipient content to the statistics view. */
+/* V276 account-owned notification preferences. No new auth path or local consent. */
+let edu276Pref={owner:null,open:false,busy:0,data:null,error:false};
+let edu276PrefTail=Promise.resolve();
+const edu276PrefCode=v=>v==='kaa'?'kk':['uz','kk','ru','en'].includes(v)?v:null;
+function edu276PrefCurrent(p){return p===edu276Pref&&!!p.owner&&verified?.id===p.owner}
+function edu276PrefResponse(d){
+ if(!d||!(d.locale===null||['uz','kk','ru','en'].includes(d.locale))||typeof d.notifications!=='boolean'||typeof d.ads_requested!=='boolean'||d.ads_delivery_enabled!==false)throw Error('Invalid preferences response');
+ return {locale:d.locale,notifications:d.notifications,ads_requested:d.ads_requested};
+}
+function edu276PrefPaint(){
+ if(cur!=='edu-notif-inbox')return;
+ const el=document.querySelector('#edu276-pref-body');
+ if(el)el.innerHTML=edu276PrefContent();
+}
+function edu276PrefQueue(p,task){
+ if(!edu276PrefCurrent(p)||!enNotificationServerEnabled||window.edu267Fixture)return Promise.resolve();
+ p.busy++;p.error=false;edu276PrefPaint();
+ const run=edu276PrefTail.then(async()=>{
+  if(!edu276PrefCurrent(p))return;
+  try{const result=await task(()=>edu276PrefCurrent(p));if(edu276PrefCurrent(p)&&result!==undefined){p.data=edu276PrefResponse(result);p.error=false}}
+  catch(_){if(edu276PrefCurrent(p)){p.data=null;p.error=true}}
+ }).finally(()=>{if(edu276PrefCurrent(p)){p.busy--;edu276PrefPaint()}});
+ edu276PrefTail=run.catch(()=>{});
+ return run;
+}
+function edu276PrefBoundary(id){
+ if(id===edu276Pref.owner)return;
+ const p=edu276Pref={owner:id,open:false,busy:0,data:null,error:false};
+ if(!id)return;
+ const locale=edu276PrefCode(store.get('lang',null)); // actual selected device UI language, never an implicit default
+ void edu276PrefQueue(p,async current=>{
+  const d=await enRpc('edu_notif_preferences_get');
+  if(!current())return;
+  const v=edu276PrefResponse(d);
+  return locale&&locale!==v.locale?enRpc('edu_notif_preferences_save',{p_locale:locale}):d;
+ });
+}
+function edu276PrefLocale(code){
+ const locale=edu276PrefCode(code);
+ if(!locale||!verified?.id)return;
+ edu276PrefBoundary(verified.id);
+ const p=edu276Pref;
+ void edu276PrefQueue(p,async()=>p.data?.locale===locale?undefined:enRpc('edu_notif_preferences_save',{p_locale:locale}));
+}
+function edu276PrefContent(){
+ const p=edu276Pref,t=edu275I;
+ const button=(act,label,disabled=false)=>'<button type="button" class="inb-mark" data-edu276-pref="'+act+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+ let out=button('toggle',t('Bildirishnoma sozlamalari','Notification settings','Настройки уведомлений','Xabarlama sazlawları'));
+ if(!p.open)return out;
+ if(!enNotificationServerEnabled)return out+'<p>'+t('Server ulanmagan','Server not connected','Сервер не подключён','Server qosılmaǵan')+'</p>';
+ if(p.busy)return out+'<p aria-live="polite">'+t('Sozlamalar yuklanmoqda…','Loading settings…','Загрузка настроек…','Sazlawlar júklenbekte…')+'</p>';
+ if(p.error||!p.data)return out+'<p role="status">'+t('Sozlamalar tasdiqlanmadi','Settings could not be confirmed','Настройки не подтверждены','Sazlawlar tastıyıqlanbadı')+'</p>'+button('retry',t('Qayta yuklash','Reload','Обновить','Qayta júklew'));
+ const d=p.data,on=t('Yoqilgan','On','Включено','Qosılǵan'),off=t('O‘chirilgan','Off','Выключено','Óshirilgen');
+ const loc=edu276PrefCode(S.lang);
+ out+='<p>'+t('Serverdagi til','Server language','Язык на сервере','Serverdegi til')+': '+enE(d.locale?enLangNames()[d.locale]:'—')+'</p>';
+ if(loc!==d.locale)out+=button('locale',t('Joriy tilni tasdiqlash','Confirm current language','Подтвердить текущий язык','Házirgi tildi tastıyıqlaw'));
+ out+='<p>'+t('Yangi bildirishnomalar','New notifications','Новые уведомления','Jańa xabarlamalar')+': '+(d.notifications?on:off)+'</p>';
+ out+=button(d.notifications?'notifications-off':'notifications-on',d.notifications?t('Qabul qilishni to‘xtatish','Stop receiving','Отключить получение','Qabıllawdı toqtatıw'):t('Qabul qilishga roziman','Allow notifications','Разрешить уведомления','Xabarlamalarǵa razıman'));
+ out+='<p>'+t('Reklama xabarlari hozir yuborilmaydi.','Advertisements are not sent at present.','Реклама пока не отправляется.','Reklama házir jiberilmeydi.')+'</p>';
+ if(d.ads_requested)out+=button('ads-off',t('Reklama so‘rovini bekor qilish','Withdraw ads request','Отозвать запрос рекламы','Reklama sorawın biykar etiw'));
+ return out;
+}
+function edu276PrefMarkup(){return '<section id="edu276-pref-body" aria-label="'+edu275I('Bildirishnoma sozlamalari','Notification settings','Настройки уведомлений','Xabarlama sazlawları')+'">'+edu276PrefContent()+'</section>'}
+document.addEventListener('click',e=>{
+ if(cur!=='edu-notif-inbox')return;
+ const b=e.target.closest('[data-edu276-pref]');if(!b||b.disabled)return;
+ e.preventDefault();edu276PrefBoundary(verified?.id||null);const p=edu276Pref,act=b.dataset.edu276Pref;
+ if(!edu276PrefCurrent(p)||!enNotificationServerEnabled)return;
+ if(act==='toggle'){p.open=!p.open;edu276PrefPaint();if(p.open&&!p.busy)void edu276PrefQueue(p,()=>enRpc('edu_notif_preferences_get'));return}
+ if(p.busy)return;
+ if(act==='retry'){void edu276PrefQueue(p,()=>enRpc('edu_notif_preferences_get'));return}
+ if(!p.data)return;
+ if(act==='locale'){edu276PrefLocale(S.lang);return}
+ const args=act==='notifications-on'?{p_notifications:true}:act==='notifications-off'?{p_notifications:false}:act==='ads-off'?{p_ads:false}:null;
+ if(args)void edu276PrefQueue(p,()=>enRpc('edu_notif_preferences_save',args));
+});
 let edu276UiOwner=null;
-function edu276AccountBoundary(){const id=verified?.id||null;if(id===edu276UiOwner)return;edu276UiOwner=id;enGeneralSeq++;enGeneralLoading=false;enOwn();enPreview=null;enRows=[];enCursor=null;enHasMore=false;enLoaded='';enGeneralTotal=null;enStatus='';edu276HistoryReset();edu276Stats.seq++;edu276Stats.owner=id;edu276Stats.key='';edu276Stats.value=null;edu276Stats.pending=false;edu276Stats.error='';annualOwn();try{enCloseTypeDropdown();document.getElementById('edu-en-modal')?.remove();document.getElementById('annual-dialog')?.remove();enPanel='';enAudStage=null;enAudOpen='';enAudVersion++;annualCloseSubjectPopover()}catch(_){} }
+function edu276AccountBoundary(){const id=verified?.id||null;if(id===edu276UiOwner)return;edu276UiOwner=id;edu276PrefBoundary(id);enGeneralSeq++;enGeneralLoading=false;enOwn();enPreview=null;enRows=[];enCursor=null;enHasMore=false;enLoaded='';enGeneralTotal=null;enStatus='';edu276HistoryReset();edu276Stats.seq++;edu276Stats.owner=id;edu276Stats.key='';edu276Stats.value=null;edu276Stats.pending=false;edu276Stats.error='';annualOwn();try{enCloseTypeDropdown();document.getElementById('edu-en-modal')?.remove();document.getElementById('annual-dialog')?.remove();enPanel='';enAudStage=null;enAudOpen='';enAudVersion++;annualCloseSubjectPopover()}catch(_){} }
 let edu276History={owner:null,rows:null,cursor:null,pending:false,error:'',key:'',seq:0,timer:null};
 let edu276Stats={owner:null,key:'',value:null,pending:false,error:'',seq:0};
 function edu276HistoryKey(){return JSON.stringify([verified?.id,en274SentType,en274SentQuery])}
@@ -9961,14 +10050,14 @@ case'history-more':await annualHistoryMore();break;
 function enCalView(){const opts=enCatalog('subjects');return enShell(enL('Kun taqvimi','Daily calendar','Календарь дня','Kún kalendarı'),enNotice()+enStatusHTML()+'<section class="en-box"><label class="en-label">'+enE(enL('Fan','Subject','Предмет','Pán'))+'<select id="en-calendar-subject"><option value="">—</option>'+opts.map(o=>'<option value="'+enE(o.id)+'" '+(enCalendarSubject===o.id?'selected':'')+'>'+enE(o.title)+'</option>').join('')+'</select></label><label class="en-label">'+enE(enL('Sana','Date','Дата','Sáne'))+'<input id="en-calendar-date" type="date" value="'+enE(enCalendarDate)+'"></label><div>08:00 · Asia/Tashkent</div><label class="en-label">'+enE(enL('Sarlavha','Title','Заголовок','Atama'))+'<input id="en-calendar-title" maxlength="120" value="'+enE(enCalTitle)+'"></label><label class="en-label">'+enE(enL('Xabar matni','Message','Сообщение','Xabar teksti'))+'<textarea id="en-calendar-body" maxlength="2000">'+enE(enCalBody)+'</textarea></label>'+enBtn('calendar-save',enL('Saqlash','Save','Сохранить','Saqlaw'),true)+'</section>')}
 function enFunctionalDetail(tab){enOwn();if(tab==='en-create')return enComposer();if(tab==='en-calendar')return annualView();return enList(tab)}
 function enRouteChange(tab){enGeneralSeq++;enGeneralLoading=false;enLoaded='';if(tab==='en-sent'){edu276HistoryReset();en274SentExpanded.clear()}if(tab==='en-stats'){edu276Stats.seq++;edu276Stats.key='';edu276Stats.value=null}enCloseTypeDropdown();if(tab!=='en-calendar')annualExit();if(tab!=='en-create')enCloseModal();if(tab!=='en-drafts'&&tab!=='en-scheduled'&&tab!=='en-sent'&&tab!=='en-stats'){enLoaded='';enStatus=''} }
-async function enRun(act,node){if(!adminState.allowed||cur!=='admin'||!enIsDetail(adminState.tab))return;if(enBusy&&['draft','preview','queue','calendar-save'].includes(act))return;if(act==='close-modal'){enCloseModal();return}if(act==='apply-modal'){enApplyModal();return}if(act==='clear-filters'){enAudClear();return}if(act==='confirm-panel'){enOpenModal('confirm');return}if(act==='image'){document.getElementById('en-file')?.click();return}if(act==='remove-image'){enEnsure().image=null;enRequestId=null;render();return}if(act==='link'){enOpenModal('link');return}if(act==='refresh'||act==='more'){await enLoadList(adminState.tab,act==='more');return}
+async function enRun(act,node){if(!adminState.allowed||cur!=='admin'||!enIsDetail(adminState.tab))return;if(enBusy&&['draft','preview','queue'].includes(act))return;if(act==='close-modal'){enCloseModal();return}if(act==='apply-modal'){enApplyModal();return}if(act==='clear-filters'){enAudClear();return}if(act==='confirm-panel'){enOpenModal('confirm');return}if(act==='image'){document.getElementById('en-file')?.click();return}if(act==='remove-image'){enEnsure().image=null;enRequestId=null;render();return}if(act==='link'){enOpenModal('link');return}if(act==='refresh'||act==='more'){await enLoadList(adminState.tab,act==='more');return}
 const f=enEnsure(),tab=adminState.tab,owner=verified?.id;enBusy=true;enStatus='';try{
 if(act==='draft'){if(f.id&&f.status&&f.status!=='draft')throw Error(enL('Rejani o‘zgartirish uchun oldindan ko‘rishdan foydalaning','Preview to update schedule','Для изменения расписания используйте предпросмотр','Rejeni ózgertiw ushın aldın ala kóriń'));const r=await enRpc('edu_notif_save_draft',{p_payload:enClone(f),p_id:f.id});if(verified?.id!==owner||f!==enForm)return;f.id=r?.id??f.id;eduAdminComposerBaseline=JSON.stringify(f);enStatus=enListSandbox?enListSaved():enL('Qoralama saqlandi','Draft saved','Черновик сохранён','Qaralama saqlandı')}
 else if(act==='preview'){const valid=enValidate();enPreview=enNotificationServerEnabled?await enRpc('edu_notif_preview',{p_payload:valid}):{total:null};if(verified?.id!==owner||f!==enForm||cur!=='admin'||adminState.tab!==tab)return;enOpenModal('preview');return}
 else if(act==='queue'){const valid=enValidate();if(enListSandbox){if(valid.schedule.kind==='now')throw Error(enServerUnavailable());enListLocalSave(valid,'scheduled');enCloseModal();enNew();eduAdminComposerBaseline=JSON.stringify(enEnsure());enStatus=enListSaved();return}const now=await enRpc('edu_notif_preview',{p_payload:valid});if(!enPreview?.preview_token||now.preview_token!==enPreview.preview_token||now.total!==enPreview.total)throw Error(enL('Auditoriya soni o‘zgardi; qayta ko‘rib chiqing','Audience changed; preview again','Аудитория изменилась','Auditoriya ózgerdi'));enRequestId??=enUUID();if(f.id&&f.status&&f.status!=='draft'){await enRpc('edu_notif_action',{p_id:f.id,p_action:'update',p_payload:valid,p_preview_token:enPreview.preview_token})}else await enRpc('edu_notif_queue',{p_payload:valid,p_id:f.id,p_request_id:enRequestId,p_preview_token:enPreview.preview_token});if(verified?.id!==owner||f!==enForm)return;enCloseModal();enNew();eduAdminComposerBaseline=JSON.stringify(enEnsure());enStatus=enL('Server navbatiga qabul qilindi','Accepted into server queue','Добавлено в очередь сервера','Server gezekke qabıl etildi')}
 else if(act==='edit-row'){const r=enRows.find(x=>x.id===node.dataset.id);if((tab==='en-drafts'||tab==='en-scheduled')&&!enListGeneral(r))throw Error(enServerUnavailable());if(!r)throw Error('Record not found');enForm=enClone(r.payload||r);enForm.id=r.id;enForm.status=r.status;enForm.audience=enAudNormalize(enForm.audience);enEditLang=enForm.languages[0];enRequestId=null;enBusy=false;eduAdminWriteHistory('en-create');eduAdminShowRoute('en-create');return}
 else if(['delete-row','pause-row','resume-row','cancel-row'].includes(act)){if((tab==='en-drafts'||tab==='en-scheduled')&&!enRows.some(x=>x.id===node.dataset.id&&enListGeneral(x)))throw Error(enServerUnavailable());const action=act.split('-')[0];if(['delete','cancel'].includes(action)&&!confirm(enL('Tasdiqlaysizmi?','Confirm?','Подтвердить?','Tastıyıqlaysız ba?')))return;await enRpc('edu_notif_action',{p_id:node.dataset.id,p_action:action,p_payload:null});await enLoadList(tab,false);return}
-else if(act==='calendar-save'){const title=document.getElementById('en-calendar-title').value.trim(),body=document.getElementById('en-calendar-body').value.trim();if(!enCalendarSubject||!title||!body||!enCalendarDate)throw Error(enL('Fan, sana, sarlavha va matnni to‘ldiring','Complete subject, date, title and text','Заполните предмет, дату, заголовок и текст','Pán, sáne, atama hám tekstti toltırıń'));const p=enEmpty();p.audience.subjects=[enCalendarSubject];p.languages=[EN_LANG.includes(S.lang)?S.lang:'uz'];p.texts={[p.languages[0]]:{title,body}};p.schedule={kind:'once',date:enCalendarDate,time:'08:00'};await enRpc('edu_notif_calendar_save',{p_date:enCalendarDate,p_subject:enCalendarSubject,p_payload:p});enStatus=enL('Taqvim saqlandi','Calendar entry saved','Запись сохранена','Kalendar saqlandı')}
+
 }catch(e){if(verified?.id===owner){enStatus=e.message;enCloseModal()}}finally{enBusy=false;if(verified?.id===owner&&cur==='admin'&&adminState.tab===tab&&!document.getElementById('edu-en-modal'))render()}}
 async function enReadImage(file){if(!file)return;try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15*1024*1024)throw Error(enL('PNG, JPG yoki WebP, 15 MB gacha','PNG, JPG or WebP, up to 15 MB','PNG, JPG или WebP до 15 МБ','PNG, JPG yamasa WebP, 15 MB shekem'));const img=await createImageBitmap(file);const scale=Math.min(1,900/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);cv.getContext('2d',{alpha:false}).drawImage(img,0,0,cv.width,cv.height);img.close();let v=cv.toDataURL('image/webp',.78);if(v.length>350000)v=cv.toDataURL('image/webp',.50);if(v.length>350000)throw Error(enL('Rasm juda katta','Image too large','Изображение слишком большое','Súwret úlken'));enEnsure().image=v;enRequestId=null;enStatus=''}catch(e){enStatus=e.message}render()}
 document.addEventListener('input',e=>{const t=e.target;if(!adminState.allowed||cur!=='admin'||adminState.tab!=='en-create')return;if(t.id==='en-title'){enTxt().title=t.value;enRequestId=null}if(t.id==='en-body'){enTxt().body=t.value;enRequestId=null}});
@@ -10099,11 +10188,11 @@ function edu275Card(row){
 }
 function edu275InboxList(){
  const rows=edu275InboxCurrentRows(), count=edu275Inbox.unreadCount(),unread=edu275InboxFilter==='unread';
- if(rows===null)return '<section class="scr nonav inb-screen" data-i18n-ignore>'+edu275Header()+edu275Unavailable()+'</section>';
+ if(rows===null)return '<section class="scr nonav inb-screen" data-i18n-ignore>'+edu275Header()+edu276PrefMarkup()+edu275Unavailable()+'</section>';
  let groups='',previous='', mark='<button type="button" class="inb-mark" data-edu275-inbox-act="mark-all"'+(!count?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 4 4 10-10m-4 10 8-8"/></svg>'+edu275I('Barchasini o‘qilgan deb belgilash','Mark all as read','Отметить все прочитанными','Barlıǵın oqılǵan dep belgilew')+'</button>';
  for(const row of rows){const key=enTash(new Date(row.sentAt)).date;if(key!==previous){groups+='<div class="inb-group"><h2>'+edu275GroupName(row)+'</h2>'+(!previous?mark:'')+'</div>';previous=key}groups+=edu275Card(row)}
  if(!rows.length)groups='<div class="inb-group"><h2>'+edu275I('Xabarlar','Messages','Сообщения','Xabarlar')+'</h2>'+mark+'</div>'+edu275Empty(unread);
- return '<section class="scr nonav inb-screen" data-i18n-ignore>'+edu275Header()+'<div class="inb-tabs" role="group" aria-label="'+edu275I('Xabarlar','Messages','Сообщения','Xabarlar')+'"><button type="button" data-edu275-inbox-act="all" aria-pressed="'+(!unread)+'">'+edu275I('Barchasi','All','Все','Barlıǵı')+'</button><button type="button" data-edu275-inbox-act="unread" aria-pressed="'+unread+'">'+edu275I('Ochilmagan','Unread','Непрочитанные','Ashılmaǵan')+(count?' <small>('+enE(count)+')</small>':'')+'</button></div>'+edu275Sample()+'<h2 class="inb-visually-hidden">'+edu275I('Xabarlar','Messages','Сообщения','Xabarlar')+'</h2>'+groups+(edu275Inbox.hasMore()?'<button type="button" class="inb-mark" data-edu275-inbox-act="more">'+edu275I('Yana yuklash','Load more','Загрузить ещё','Jáne júklew')+'</button>':'')+'</section>';
+ return '<section class="scr nonav inb-screen" data-i18n-ignore>'+edu275Header()+'<div class="inb-tabs" role="group" aria-label="'+edu275I('Xabarlar','Messages','Сообщения','Xabarlar')+'"><button type="button" data-edu275-inbox-act="all" aria-pressed="'+(!unread)+'">'+edu275I('Barchasi','All','Все','Barlıǵı')+'</button><button type="button" data-edu275-inbox-act="unread" aria-pressed="'+unread+'">'+edu275I('Ochilmagan','Unread','Непрочитанные','Ashılmaǵan')+(count?' <small>('+enE(count)+')</small>':'')+'</button></div>'+edu276PrefMarkup()+edu275Sample()+'<h2 class="inb-visually-hidden">'+edu275I('Xabarlar','Messages','Сообщения','Xabarlar')+'</h2>'+groups+(edu275Inbox.hasMore()?'<button type="button" class="inb-mark" data-edu275-inbox-act="more">'+edu275I('Yana yuklash','Load more','Загрузить ещё','Jáne júklew')+'</button>':'')+'</section>';
 }
 function edu275InboxDetail(){
  const row=edu275InboxCurrentRow(), header=edu275Header();
